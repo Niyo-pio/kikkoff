@@ -2057,12 +2057,51 @@
     display: none;
   }
 
+  .booking-card-details h3 {
+    margin-bottom: 7px;
+    font-size: 15px;
+  }
+
+  .booking-card-details p {
+    align-items: flex-start;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
   .confirmed-pill {
     font-size: 12px;
   }
 
   .help-note {
     align-items: flex-start;
+    padding: 14px;
+    line-height: 1.55;
+  }
+
+  .training-page-list .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .sessions-count {
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: 11px;
+  }
+
+  .date-group {
+    margin-top: 24px;
+  }
+
+  .date-group > h3 {
+    margin-bottom: 11px;
+    font-size: 15px;
   }
 
   .mobile-tabs {
