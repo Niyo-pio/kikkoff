@@ -1720,7 +1720,7 @@
 
   .main-content {
     margin-left: 0;
-    padding-bottom: 64px;
+    padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
   }
 
   .topbar {
@@ -1762,31 +1762,35 @@
     inset: auto 0 0;
     z-index: 30;
     display: flex;
-    height: 62px;
+    height: calc(66px + env(safe-area-inset-bottom, 0px));
     justify-content: space-around;
-    padding: 6px 12px max(6px, env(safe-area-inset-bottom));
+    padding: 5px 10px calc(5px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--line);
-    background: rgba(255, 254, 250, .97);
-    backdrop-filter: blur(12px);
+    background: rgba(255, 254, 250, .96);
+    box-shadow: 0 -8px 24px rgba(38, 51, 40, .05);
+    backdrop-filter: blur(14px);
   }
 
   .mobile-tabs button {
     display: flex;
-    min-width: 75px;
+    min-width: 0;
+    flex: 1;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 3px;
     border: 0;
+    border-radius: 11px;
     background: transparent;
     color: #93998f;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .mobile-tabs .mobile-tab-active {
     color: var(--green);
     font-weight: 700;
+    background: #edf2e8;
   }
 
   .scrim {
@@ -1808,16 +1812,17 @@
 
   .signin-panel {
     min-height: 100svh;
-    padding: 23px 25px 20px;
+    padding: calc(23px + env(safe-area-inset-top, 0px)) 24px calc(20px + env(safe-area-inset-bottom, 0px));
   }
 
   .signin-copy {
-    margin: 70px 0 auto;
-    padding: 30px 0 48px;
+    margin: clamp(40px, 8vh, 68px) 0 auto;
+    padding: 26px 0 42px;
   }
 
   .signin-copy h1 {
-    font-size: clamp(49px, 13vw, 67px);
+    font-size: clamp(45px, 12.5vw, 58px);
+    line-height: 1.04;
   }
 
   .signin-art {
@@ -1825,48 +1830,103 @@
   }
 
   .signin-bottom {
-    margin-top: 25px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    font-size: 11px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: calc(59px + env(safe-area-inset-top, 0px));
+    flex-basis: calc(59px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 16px 0;
+    background: rgba(255, 254, 250, .94);
+    backdrop-filter: blur(14px);
+  }
+
+  .mobile-menu-button {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .breadcrumb {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .topbar-right {
+    gap: 8px;
   }
 
   .welcome-row {
+    flex-direction: column;
     align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
   }
 
   .welcome-row h1 {
-    font-size: 27px;
+    font-size: clamp(27px, 7.5vw, 32px);
+    line-height: 1.12;
   }
 
   .welcome-subtitle {
-    max-width: 270px;
+    max-width: 34ch;
+    margin-top: 7px;
     font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+    font-size: 10px;
+    letter-spacing: .45px;
   }
 
   .week-chip {
-    min-height: 31px;
-    gap: 5px;
-    padding: 0 7px;
+    min-height: 34px;
+    gap: 7px;
+    padding: 0 11px;
+    border-radius: 999px;
     font-size: 12px;
     white-space: nowrap;
   }
 
+  .page-wrap {
+    padding: 24px 16px 28px;
+  }
+
+  .page-footer {
+    display: none;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .pitch-card {
-    min-height: 250px;
+    min-height: 244px;
+    border-radius: 16px;
   }
 
   .pitch-card-content {
-    padding: 25px 23px;
+    padding: 24px 22px;
   }
 
   .pitch-card h2 {
-    font-size: 27px;
+    font-size: clamp(24px, 7vw, 28px);
   }
 
   .member-card {
     min-height: 178px;
+    border-radius: 16px;
   }
 
   .season-number {
@@ -1875,27 +1935,58 @@
 
   .section-block,
   .next-bookings-row {
-    margin-top: 28px;
+    margin-top: 27px;
+  }
+
+  .section-heading {
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
   }
 
   .section-heading h2 {
-    font-size: 16px;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  .text-link {
+    min-height: 40px;
+    gap: 5px;
+  }
+
+  .session-list {
+    gap: 10px;
   }
 
   .session-card {
-    min-height: 86px;
-    gap: 10px;
-    padding: 9px;
+    display: grid;
+    min-height: 0;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: center;
+    gap: 9px 12px;
+    padding: 12px;
+    border-radius: 13px;
   }
 
   .session-date-tile {
     width: 42px;
-    height: 58px;
+    height: 62px;
     flex-basis: 42px;
+    grid-row: 1;
+    border-radius: 9px;
+  }
+
+  .session-details {
+    grid-column: 2;
+  }
+
+  .session-details h3 {
+    margin-top: 4px;
+    font-size: 14px;
   }
 
   .session-meta {
-    gap: 4px 8px;
+    gap: 5px 8px;
     font-size: 12px;
   }
 
@@ -1904,10 +1995,12 @@
   }
 
   .book-button {
-    min-width: 84px;
-    min-height: 32px;
-    gap: 5px;
-    padding: 0 7px;
+    min-width: 0;
+    min-height: 42px;
+    grid-column: 1 / -1;
+    gap: 7px;
+    padding: 0 12px;
+    border-radius: 9px;
     font-size: 12px;
   }
 
@@ -1918,11 +2011,12 @@
 
   .booking-strip {
     gap: 9px;
-    padding: 9px;
+    padding: 11px;
+    border-radius: 13px;
   }
 
   .booking-strip-copy small {
-    max-width: 170px;
+    max-width: 100%;
   }
 
   .booking-strip .confirmed-pill {
@@ -1949,7 +2043,8 @@
 
   .booking-card {
     gap: 12px;
-    padding: 12px;
+    padding: 14px;
+    border-radius: 13px;
   }
 
   .booking-card-date {
@@ -1969,21 +2064,33 @@
   .help-note {
     align-items: flex-start;
   }
+
+  .mobile-tabs {
+    height: calc(66px + env(safe-area-inset-bottom, 0px));
+    padding: 5px 10px calc(5px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-tabs button {
+    min-width: 0;
+    flex: 1;
+    gap: 3px;
+    font-size: 11px;
+  }
 }
 
 @media (max-width: 370px) {
   .page-wrap {
-    padding-right: 14px;
-    padding-left: 14px;
+    padding-right: 13px;
+    padding-left: 13px;
   }
 
   .topbar {
-    padding-right: 14px;
-    padding-left: 14px;
+    padding-right: 13px;
+    padding-left: 13px;
   }
 
   .welcome-row h1 {
-    font-size: 24px;
+    font-size: clamp(25px, 7.8vw, 28px);
   }
 
   .week-chip {
@@ -1991,7 +2098,7 @@
   }
 
   .session-card {
-    gap: 7px;
+    gap: 8px 10px;
   }
 
   .session-details h3 {
@@ -1999,6 +2106,6 @@
   }
 
   .book-button {
-    min-width: 76px;
+    min-width: 0;
   }
 }
