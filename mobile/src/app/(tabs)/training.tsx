@@ -53,6 +53,7 @@ export default function TrainingScreen() {
           <EmptyState title="No open sessions right now" detail="There aren’t any sessions available to book. Your team manager may add more soon." />
         )}
         <View style={styles.help}><Text style={styles.helpMark}>i</Text><Text style={styles.helpText}><Text style={styles.helpStrong}>Need to change your plans?</Text> Speak to your team manager and they’ll help you update a booking.</Text></View>
+        <Text style={styles.aiCredit}>Built with AI assistance.</Text>
       </ScrollView>
     </Screen>
   )
@@ -78,4 +79,5 @@ const styles = StyleSheet.create({
   helpMark: { width: 22, height: 22, borderWidth: 1, borderColor: '#aeb8a1', borderRadius: 11, color: colors.green, fontSize: 14, fontWeight: '700', textAlign: 'center', lineHeight: 20 },
   helpText: { flex: 1, color: colors.muted, fontSize: 13, lineHeight: 20 },
   helpStrong: { color: colors.ink, fontWeight: '700' },
+  aiCredit: { marginTop: 4, color: colors.muted, fontSize: 11, textAlign: 'center', opacity: .8 },
 })

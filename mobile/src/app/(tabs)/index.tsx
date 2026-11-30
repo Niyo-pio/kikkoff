@@ -139,6 +139,7 @@ export default function HomeScreen() {
         ) : (
           <EmptyState title="No bookings yet" detail="Pick a session above to get started." action="Browse training" onAction={() => router.push('/training')} />
         )}
+        <Text style={styles.aiCredit}>Built with AI assistance.</Text>
       </ScrollView>
     </Screen>
   )
@@ -184,4 +185,5 @@ const styles = StyleSheet.create({
   loading: { minHeight: 90, alignItems: 'center', justifyContent: 'center', gap: 8 },
   loadingText: { color: colors.muted, fontSize: 13 },
   bookingHeading: { marginTop: 8 },
+  aiCredit: { marginTop: 4, color: colors.muted, fontSize: 11, textAlign: 'center', opacity: .8 },
 })

@@ -11,6 +11,10 @@ Kickoffs is a responsive React app for club members to sign in with Google, find
 
 Without Supabase environment variables, the app shows its setup screen rather than pretending sign-in or booking worked.
 
+## Built with AI
+
+Kickoffs was designed and built with AI assistance. The web footer and the mobile sign-in, home, training, and booking screens show a “Built with AI” credit, and the web page metadata includes a `generator` tag. Keep that credit in place; it is the project’s disclosure that AI was used in building the app.
+
 ## Supabase setup
 
 1. In Supabase, enable Google under **Authentication → Providers**. Add the Google OAuth client details and configure the provider callback URL shown by Supabase.

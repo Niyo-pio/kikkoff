@@ -15,6 +15,7 @@ import {
   Plus,
   Send,
   ShieldCheck,
+  Sparkles,
   Star,
   UsersRound,
   X,
@@ -489,6 +490,9 @@ function App() {
             <a href="/privacy-policy.html">Privacy policy</a>
             <a href="/terms-of-service.html">Terms of service</a>
           </nav>
+          <span className="ai-credit" title="This app was designed and built with AI assistance">
+            <Sparkles size={12} /> Built with AI
+          </span>
         </footer>
       </main>
 
@@ -566,6 +570,7 @@ function SignInScreen({ configured, error, onSignIn }: { configured: boolean; er
         <nav className="legal-links signin-legal-links" aria-label="Legal">
           <a href="/privacy-policy.html">Privacy policy</a>
           <a href="/terms-of-service.html">Terms of service</a>
+          <span className="ai-credit"><Sparkles size={12} /> Built with AI</span>
         </nav>
       </section>
       <section className="signin-art" aria-label="Football pitch illustration">

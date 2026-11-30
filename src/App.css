@@ -984,11 +984,26 @@
 
 .page-footer {
   min-height: 43px;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 6px 14px;
   padding: 0 clamp(28px, 5vw, 72px);
   border-top: 1px solid var(--line);
   color: #687166;
   font-size: 12px;
+}
+
+.ai-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #8a8f82;
+  font-size: 11px;
+  letter-spacing: .01em;
+}
+
+.ai-credit svg {
+  flex-shrink: 0;
 }
 
 .legal-links {

@@ -42,6 +42,7 @@ export default function BookingsScreen() {
             onAction={() => router.push('/training')}
           />
         )}
+        <Text style={styles.aiCredit}>Built with AI assistance.</Text>
       </ScrollView>
     </Screen>
   )
@@ -60,4 +61,5 @@ const styles = StyleSheet.create({
   loading: { minHeight: 140, alignItems: 'center', justifyContent: 'center' },
   loadingText: { color: colors.muted, fontSize: 13 },
   list: { gap: 11 },
+  aiCredit: { marginTop: 4, color: colors.muted, fontSize: 11, textAlign: 'center', opacity: .8 },
 })
