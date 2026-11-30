@@ -136,6 +136,14 @@ export type Database = {
     }
     Views: Record<string, never>
     Functions: {
+      claim_club_admin: {
+        Args: Record<string, never>
+        Returns: boolean
+      }
+      club_admin_exists: {
+        Args: Record<string, never>
+        Returns: boolean
+      }
       get_available_training_slots: {
         Args: Record<string, never>
         Returns: {

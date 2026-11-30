@@ -130,6 +130,8 @@ function App() {
   const [message, setMessage] = useState<{ text: string; kind: 'success' | 'error' } | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [signInError, setSignInError] = useState('')
+  const [adminAvailable, setAdminAvailable] = useState(false)
+  const [claimingAdmin, setClaimingAdmin] = useState(false)
   const [now] = useState(() => new Date())
   const dataLoading = Boolean(user && loadedMemberId !== user.id)
   const isAdmin = user?.app_metadata?.role === 'admin'
@@ -216,6 +218,22 @@ function App() {
     }
   }, [user])
 
+  useEffect(() => {
+    if (!supabase || !user || isAdmin) {
+      setAdminAvailable(false)
+      return
+    }
+
+    let active = true
+    void supabase.rpc('club_admin_exists').then(({ data, error }) => {
+      if (!active || error) return
+      setAdminAvailable(Boolean(data))
+    })
+    return () => {
+      active = false
+    }
+  }, [user, isAdmin])
+
   const refreshMemberData = useCallback(async () => {
     if (!user) return
     const data = await fetchMemberData(user.id)
@@ -257,6 +275,36 @@ function App() {
     if (!supabase) return
     const { error } = await supabase.auth.signOut()
     if (error) setMessage({ text: error.message, kind: 'error' })
+  }
+
+  async function claimAdmin() {
+    if (!supabase) return
+    setClaimingAdmin(true)
+    setMessage(null)
+
+    const { data: claimed, error } = await supabase.rpc('claim_club_admin')
+    if (error) {
+      setMessage({ text: error.message, kind: 'error' })
+      setClaimingAdmin(false)
+      return
+    }
+    if (!claimed) {
+      setAdminAvailable(false)
+      setMessage({ text: 'A club admin is already set up. Ask them to give your account admin access.', kind: 'error' })
+      setClaimingAdmin(false)
+      return
+    }
+
+    setAdminAvailable(false)
+    const { data: refreshed, error: refreshError } = await supabase.auth.refreshSession()
+    if (refreshError) {
+      setMessage({ text: 'Admin access was granted. Sign out and back in to open the admin tools.', kind: 'success' })
+    } else {
+      setUser(refreshed.session?.user ?? null)
+      setScreen('admin')
+      setMessage({ text: 'You are now the club admin. Manage clubs, sessions, members and feedback from Manage club.', kind: 'success' })
+    }
+    setClaimingAdmin(false)
   }
 
   async function bookSlot(slot: TrainingSlot) {
@@ -400,7 +448,7 @@ function App() {
 
         <div className="member-profile">
           <span className="avatar">{initials(user)}</span>
-          <span className="member-copy"><strong>{displayName}</strong><small>Club member</small></span>
+          <span className="member-copy"><strong>{displayName}</strong><small>{isAdmin ? 'Club admin' : 'Club member'}</small></span>
           <button type="button" className="icon-button signout-button" onClick={() => void signOut()} aria-label="Sign out">
             <LogOut size={17} />
           </button>
@@ -432,6 +480,18 @@ function App() {
               <span>{message.text}</span>
               <button type="button" className="notice-dismiss" onClick={() => setMessage(null)} aria-label="Dismiss message">
                 <X size={16} />
+              </button>
+            </div>
+          )}
+
+          {adminAvailable && (
+            <div className="notice notice-admin" role="status">
+              <UsersRound size={18} />
+              <span>
+                <strong>No club admin yet.</strong> Make this account the admin to add clubs, training sessions, members and invite links.
+              </span>
+              <button type="button" className="admin-claim-button" onClick={() => void claimAdmin()} disabled={claimingAdmin}>
+                {claimingAdmin ? 'Setting up…' : 'Make me club admin'}
               </button>
             </div>
           )}
@@ -588,6 +648,7 @@ function SignInScreen({ configured, error, onSignIn }: { configured: boolean; er
               </button>
               {error && <p className="signin-error" role="alert">{error}</p>}
               <p className="privacy-note"><ShieldCheck size={15} /> Only club members can book sessions.</p>
+              <p className="signin-admin-hint">Club admins use the same sign-in. Admin tools appear once your account has the admin role.</p>
               {testimonial && (
                 <blockquote className="signin-testimonial">
                   <span aria-label={`${testimonial.rating} out of 5 stars`} className="testimonial-stars">{'★'.repeat(testimonial.rating ?? 0)}</span>

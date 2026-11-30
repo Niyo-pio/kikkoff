@@ -1150,6 +1150,39 @@
   background: rgba(0, 0, 0, .05);
 }
 
+.notice-admin {
+  flex-wrap: wrap;
+  border-color: #dbe4cc;
+  background: #f6f9ef;
+  color: #43533b;
+}
+
+.notice-admin > span {
+  min-width: 200px;
+}
+
+.admin-claim-button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--green-dark);
+  color: #f6f9ef;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-claim-button:hover {
+  background: #172a20;
+}
+
+.admin-claim-button:disabled {
+  cursor: progress;
+  opacity: .65;
+}
+
 .page-title-row {
   margin-bottom: 30px;
 }
@@ -1707,6 +1740,14 @@
 
 .signin-error {
   color: #a25037 !important;
+}
+
+.signin-admin-hint {
+  max-width: 310px;
+  margin-top: 10px;
+  color: #7c8579;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .setup-notice {

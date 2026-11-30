@@ -19,7 +19,9 @@ Kickoffs was designed and built with AI assistance. The web footer and the mobil
 
 1. In Supabase, enable Google under **Authentication → Providers**. Add the Google OAuth client details and configure the provider callback URL shown by Supabase.
 2. Add your local and production app URLs to **Authentication → URL Configuration → Redirect URLs**.
-3. Apply all migrations in order with `supabase db push` or the SQL editor. The migrations create row-level security policies, atomic booking, club/playground directories, member feedback, and club schedules. Admin privileges come from the trusted `app_metadata.role = "admin"` claim; regular users cannot promote themselves. Promote an existing administrator in **Authentication → Users → user → Raw app metadata**, then have them sign in again.
+3. Apply all migrations in order with `supabase db push` or the SQL editor. The migrations create row-level security policies, atomic booking, club/playground directories, member feedback, and club schedules. Admin privileges come from the trusted `app_metadata.role = "admin"` claim; regular users cannot promote themselves.
+
+   **First admin:** sign in with the Google account that should run the club. While the project has no admin yet, the app shows a **Make me club admin** prompt, backed by the `claim_club_admin()` function, which grants that role once and then refuses further claims. If the prompt is gone or you want to add another admin, promote them in **Authentication → Users → user → Raw app metadata** (for example `{"role": "admin"}`) and have them sign in again. Admins use the same sign-in screen as members; the **Manage club** entry appears in the sidebar only for admin accounts.
 4. Deploy the booking and member-invitation functions:
 
    ```sh
