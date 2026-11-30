@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { router } from 'expo-router'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { AiCredit } from '../../components/AiCredit'
 import { BookingCard } from '../../components/BookingCard'
 import { EmptyState } from '../../components/EmptyState'
 import { NoticeBanner } from '../../components/NoticeBanner'
@@ -42,7 +43,7 @@ export default function BookingsScreen() {
             onAction={() => router.push('/training')}
           />
         )}
-        <Text style={styles.aiCredit}>Built with AI assistance.</Text>
+        <AiCredit />
       </ScrollView>
     </Screen>
   )
@@ -61,5 +62,4 @@ const styles = StyleSheet.create({
   loading: { minHeight: 140, alignItems: 'center', justifyContent: 'center' },
   loadingText: { color: colors.muted, fontSize: 13 },
   list: { gap: 11 },
-  aiCredit: { marginTop: 4, color: colors.muted, fontSize: 11, textAlign: 'center', opacity: .8 },
 })

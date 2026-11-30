@@ -490,9 +490,7 @@ function App() {
             <a href="/privacy-policy.html">Privacy policy</a>
             <a href="/terms-of-service.html">Terms of service</a>
           </nav>
-          <span className="ai-credit" title="This app was designed and built with AI assistance">
-            <Sparkles size={12} /> Built with AI
-          </span>
+          <AiCredit />
         </footer>
       </main>
 
@@ -513,6 +511,49 @@ function BrandMark() {
     <span className="brand-mark" aria-hidden="true">
       <span className="brand-mark-line" />
     </span>
+  )
+}
+
+function AiCredit() {
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
+  return (
+    <>
+      <button
+        type="button"
+        className="ai-credit"
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
+        aria-label="Built with AI. Read about this app."
+      >
+        <Sparkles size={12} /> Built with AI
+      </button>
+      {open && (
+        <div className="about-scrim" onClick={() => setOpen(false)}>
+          <div
+            className="about-note"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="about-note-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <p className="eyebrow eyebrow-dark">ABOUT THIS APP</p>
+            <h2 id="about-note-title">Built with AI</h2>
+            <p>Kickoffs was designed and built with AI assistance, then run by the club. Session, booking, and member data live in the club’s own Supabase project.</p>
+            <button type="button" className="button-dark" onClick={() => setOpen(false)}>Close</button>
+          </div>
+        </div>
+      )}
+    </>
   )
 }
 
@@ -570,8 +611,8 @@ function SignInScreen({ configured, error, onSignIn }: { configured: boolean; er
         <nav className="legal-links signin-legal-links" aria-label="Legal">
           <a href="/privacy-policy.html">Privacy policy</a>
           <a href="/terms-of-service.html">Terms of service</a>
-          <span className="ai-credit"><Sparkles size={12} /> Built with AI</span>
         </nav>
+        <AiCredit />
       </section>
       <section className="signin-art" aria-label="Football pitch illustration">
         <div className="pitch-frame">

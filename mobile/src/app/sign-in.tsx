@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { router } from 'expo-router'
 import { ArrowRight, ShieldCheck } from 'lucide-react-native'
+import { AiCredit } from '../components/AiCredit'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { Screen } from '../components/Screen'
 import { Brand } from '../components/Brand'
@@ -76,7 +77,7 @@ export default function SignInScreen() {
         ) : null}
 
         <Text style={styles.footer}>Good to have you here.</Text>
-        <Text style={styles.aiCredit}>Built with AI assistance.</Text>
+        <AiCredit align="start" />
       </ScrollView>
     </Screen>
   )
@@ -139,5 +140,4 @@ const styles = StyleSheet.create({
   redirectUrl: { marginTop: 5, color: colors.green, fontSize: 12 },
   redirectCopy: { marginTop: 5, color: colors.muted, fontSize: 12, lineHeight: 18 },
   footer: { marginTop: 'auto', paddingTop: 28, color: colors.muted, fontSize: 12 },
-  aiCredit: { marginTop: 6, color: colors.muted, fontSize: 11, opacity: .8 },
 })

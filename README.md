@@ -13,7 +13,7 @@ Without Supabase environment variables, the app shows its setup screen rather th
 
 ## Built with AI
 
-Kickoffs was designed and built with AI assistance. The web footer and the mobile sign-in, home, training, and booking screens show a “Built with AI” credit, and the web page metadata includes a `generator` tag. Keep that credit in place; it is the project’s disclosure that AI was used in building the app.
+Kickoffs was designed and built with AI assistance. The web footer and the mobile sign-in, home, training, and booking screens show a small “Built with AI” badge that opens a short About note, and the web page metadata includes a `generator` tag. Keep that badge in place; it is the project’s disclosure that AI was used in building the app.
 
 ## Supabase setup
 
