@@ -33,13 +33,10 @@ export default function SignInScreen() {
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Brand />
         <View style={styles.pitch}>
-          <Text style={styles.pitchLabel}>AT THE CLUB</Text>
           <View style={styles.pitchLine} />
           <View style={styles.pitchCircle} />
-          <Text style={styles.pitchCaption}>TRAINING · TOGETHER</Text>
         </View>
 
-        <Text style={styles.eyebrow}>MEMBER SIGN IN</Text>
         <Text style={styles.title}>Training soon?<Text style={styles.titleAccent}>{'\n'}Come along.</Text></Text>
         <Text style={styles.description}>Pick a date that works and we’ll see you there.</Text>
 
@@ -85,15 +82,14 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: 24, paddingTop: 24, paddingBottom: 28 },
   pitch: {
     height: 150,
-    marginTop: 34,
-    marginBottom: 31,
+    marginTop: 25,
+    marginBottom: 20,
     padding: 18,
     overflow: 'hidden',
     justifyContent: 'space-between',
     borderRadius: 14,
     backgroundColor: colors.green,
   },
-  pitchLabel: { color: '#f3f1e8', fontSize: 12, fontWeight: '700', letterSpacing: .5 },
   pitchLine: { position: 'absolute', top: '50%', left: 18, right: 18, height: 1, backgroundColor: '#ffffff35' },
   pitchCircle: {
     position: 'absolute',
@@ -107,9 +103,7 @@ const styles = StyleSheet.create({
     borderColor: '#ffffff45',
     borderRadius: 29,
   },
-  pitchCaption: { alignSelf: 'flex-end', color: '#f3f1e8', fontSize: 12, fontWeight: '700', letterSpacing: .4 },
-  eyebrow: { color: colors.muted, fontSize: 12, fontWeight: '700', letterSpacing: .5 },
-  title: { marginTop: 9, color: colors.ink, fontFamily: 'Georgia', fontSize: 42, lineHeight: 49 },
+  title: { color: colors.ink, fontFamily: 'Georgia', fontSize: 42, lineHeight: 49 },
   titleAccent: { color: colors.rust, fontStyle: 'italic' },
   description: { marginTop: 12, color: colors.muted, fontSize: 15, lineHeight: 23 },
   googleButton: {

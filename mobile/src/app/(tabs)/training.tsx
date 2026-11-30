@@ -28,7 +28,7 @@ export default function TrainingScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <Text style={styles.eyebrow}>MAKE A LITTLE ROOM FOR FOOTBALL</Text>
-          <Text style={styles.title}>Training<Text style={styles.period}>.</Text></Text>
+          <Text style={styles.title}>Training</Text>
           <Text style={styles.subtitle}>Choose a session, book your place, and we’ll see you there.</Text>
           <View style={styles.openSessions}><Clock3 size={16} color={colors.green} /><Text style={styles.openText}>Open sessions</Text></View>
         </View>
@@ -63,7 +63,6 @@ const styles = StyleSheet.create({
   header: { gap: 6, marginBottom: 3 },
   eyebrow: { color: colors.muted, fontSize: 11, fontWeight: '700', letterSpacing: .4 },
   title: { color: colors.ink, fontFamily: 'Georgia', fontSize: 34, lineHeight: 41 },
-  period: { color: colors.rust },
   subtitle: { color: colors.muted, fontSize: 14, lineHeight: 21 },
   openSessions: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 5, paddingVertical: 8, paddingHorizontal: 10, borderWidth: 1, borderColor: colors.line, borderRadius: 8, backgroundColor: colors.paper },
   openText: { color: colors.green, fontSize: 12, fontWeight: '600' },

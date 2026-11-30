@@ -87,10 +87,6 @@ export default function HomeScreen() {
         <View style={styles.seasonCard}>
           <View style={styles.seasonTop}>
             <Text style={styles.seasonLabel}>YOUR SEASON</Text>
-            <View style={styles.active}>
-              <View style={styles.activeDot} />
-              <Text style={styles.activeLabel}>ACTIVE</Text>
-            </View>
           </View>
           <View style={styles.seasonRow}>
             <Text style={styles.seasonCount}>{String(upcomingBookings.length).padStart(2, '0')}</Text>
@@ -167,9 +163,6 @@ const styles = StyleSheet.create({
   seasonCard: { padding: 16, borderRadius: 13, backgroundColor: '#efeedf' },
   seasonTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   seasonLabel: { color: colors.muted, fontSize: 12, fontWeight: '700' },
-  active: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  activeLabel: { color: colors.green, fontSize: 11, fontWeight: '700' },
-  activeDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#83a65a' },
   seasonRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 },
   seasonCount: { color: colors.green, fontSize: 39, fontWeight: '700' },
   seasonCopy: { flex: 1, color: colors.muted, fontSize: 13 },

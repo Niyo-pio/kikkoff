@@ -13,8 +13,8 @@
     "cap:ios": "cap open ios"
   },
   "dependencies": {
-    "@capacitor/app": "^7.1.0",
     "@capacitor/android": "^7.4.3",
+    "@capacitor/app": "^7.1.0",
     "@capacitor/browser": "^7.0.2",
     "@capacitor/core": "^7.4.3",
     "@capacitor/ios": "^7.4.3",
@@ -30,6 +30,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.90.0",
+    "supabase": "^3.4.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.6"
   }

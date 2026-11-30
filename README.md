@@ -15,16 +15,18 @@ Without Supabase environment variables, the app shows its setup screen rather th
 
 1. In Supabase, enable Google under **Authentication → Providers**. Add the Google OAuth client details and configure the provider callback URL shown by Supabase.
 2. Add your local and production app URLs to **Authentication → URL Configuration → Redirect URLs**.
-3. Apply the migrations in order with `supabase db push` or the SQL editor. The first migration creates row-level security policies, an atomic booking function, and Monday/Wednesday sessions at 17:30 for the next eight weeks (90 minutes, 20 places). The next migration rotates future, unbooked sessions through Nyagisenyi, Umuganda, Mumena, Mironko, Gatwaro, and Nzove; sessions with confirmed bookings keep their current location.
-4. Deploy the confirmation-email function:
+3. Apply all migrations in order with `supabase db push` or the SQL editor. The migrations create row-level security policies, atomic booking, club/playground directories, member feedback, and club schedules. Admin privileges come from the trusted `app_metadata.role = "admin"` claim; regular users cannot promote themselves. Promote an existing administrator in **Authentication → Users → user → Raw app metadata**, then have them sign in again.
+4. Deploy the booking and member-invitation functions:
 
    ```sh
    supabase functions deploy book-training
+   supabase functions deploy invite-team-member
    supabase secrets set RESEND_API_KEY=re_... EMAIL_FROM="Your Club <bookings@your-verified-domain.com>"
    ```
 
-   Supabase supplies `SUPABASE_URL` and `SUPABASE_ANON_KEY` to Edge Functions. For the dashboard editor, add `RESEND_API_KEY` and `EMAIL_FROM` under **Edge Functions → Secrets**. Verify the sender domain with Resend before using real member addresses. The function uses custom Supabase user-token verification, so **Verify JWT with legacy secret** should remain off. The database booking is confirmed even if the email provider is unavailable; the app tells the member when an email could not be sent.
-5. Add `.env.local` values:
+   Supabase supplies `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions. For the dashboard editor, add `RESEND_API_KEY` and `EMAIL_FROM` under **Edge Functions → Secrets**. Verify the sender domain with Resend before using real member addresses. Keep JWT verification enabled; both functions also verify the signed-in user, and member invitations require the admin app-metadata role. Booking confirmation returns before the confirmation email is delivered, so a slow email provider won’t delay the member’s booking screen.
+5. In **Authentication → URL Configuration**, set the invitation redirect URL to this app so invited members can finish signing in. Admins can add clubs, playgrounds, training sessions, and invite members from **Manage club**. Members can filter schedules by club, playground, and session, report problems to the admin inbox, and submit testimonials; only published testimonials appear on the sign-in page.
+6. Add `.env.local` values:
 
    ```dotenv
    VITE_SUPABASE_URL=https://your-project.supabase.co
@@ -32,6 +34,8 @@ Without Supabase environment variables, the app shows its setup screen rather th
    ```
 
 Never put the Supabase service-role key or Resend API key in a `VITE_` variable or browser code.
+
+The draft [Privacy Policy](./public/privacy-policy.html) and [Terms of Service](./public/terms-of-service.html) are linked from the web app. Confirm Supabase and other provider backup-retention behavior, then have both drafts reviewed for local legal compliance before production.
 
 ## Browser and mobile builds
 

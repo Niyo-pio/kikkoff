@@ -1,6 +1,60 @@
 export type Database = {
   public: {
     Tables: {
+      clubs: {
+        Row: { id: string; name: string; created_at: string }
+        Insert: { id?: string; name: string; created_at?: string }
+        Update: { name?: string }
+        Relationships: []
+      }
+      playgrounds: {
+        Row: { id: string; name: string; address: string; created_at: string }
+        Insert: { id?: string; name: string; address?: string; created_at?: string }
+        Update: { name?: string; address?: string }
+        Relationships: []
+      }
+      club_members: {
+        Row: { club_id: string; member_id: string; created_at: string }
+        Insert: { club_id: string; member_id: string; created_at?: string }
+        Update: { club_id?: string; member_id?: string }
+        Relationships: [
+          {
+            foreignKeyName: 'club_members_club_id_fkey'
+            columns: ['club_id']
+            isOneToOne: false
+            referencedRelation: 'clubs'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      member_feedback: {
+        Row: {
+          id: string
+          member_id: string
+          type: 'issue' | 'testimonial'
+          message: string
+          contact_email: string | null
+          display_name: string | null
+          rating: number | null
+          status: 'new' | 'reviewed' | 'resolved' | 'published' | 'rejected'
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          member_id: string
+          type: 'issue' | 'testimonial'
+          message: string
+          contact_email?: string | null
+          display_name?: string | null
+          rating?: number | null
+          status?: 'new' | 'reviewed' | 'resolved' | 'published' | 'rejected'
+          created_at?: string
+        }
+        Update: {
+          status?: 'new' | 'reviewed' | 'resolved' | 'published' | 'rejected'
+        }
+        Relationships: []
+      }
       training_slots: {
         Row: {
           id: string
@@ -10,6 +64,8 @@ export type Database = {
           duration_minutes: number
           capacity: number
           location: string
+          club_id: string | null
+          playground_id: string | null
           created_at: string
         }
         Insert: {
@@ -20,6 +76,8 @@ export type Database = {
           duration_minutes?: number
           capacity?: number
           location?: string
+          club_id?: string | null
+          playground_id?: string | null
           created_at?: string
         }
         Update: {
@@ -29,8 +87,25 @@ export type Database = {
           duration_minutes?: number
           capacity?: number
           location?: string
+          club_id?: string | null
+          playground_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: 'training_slots_club_id_fkey'
+            columns: ['club_id']
+            isOneToOne: false
+            referencedRelation: 'clubs'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'training_slots_playground_id_fkey'
+            columns: ['playground_id']
+            isOneToOne: false
+            referencedRelation: 'playgrounds'
+            referencedColumns: ['id']
+          },
+        ]
       }
       bookings: {
         Row: {
@@ -47,9 +122,7 @@ export type Database = {
           status?: string
           created_at?: string
         }
-        Update: {
-          status?: string
-        }
+        Update: { status?: string }
         Relationships: [
           {
             foreignKeyName: 'bookings_slot_id_fkey'
@@ -74,11 +147,24 @@ export type Database = {
           capacity: number
           location: string
           spots_left: number
+          club_id: string | null
+          club_name: string | null
+          playground_id: string | null
+          playground_name: string | null
         }[]
       }
       book_training_slot: {
         Args: { p_slot_id: string }
         Returns: string
+      }
+      get_public_testimonials: {
+        Args: Record<string, never>
+        Returns: {
+          display_name: string
+          message: string
+          rating: number
+          created_at: string
+        }[]
       }
     }
     Enums: Record<string, never>

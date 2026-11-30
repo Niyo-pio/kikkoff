@@ -107,6 +107,7 @@ Deno.serve(async (request) => {
   const user = userResult.user
   if (authError || !user) return jsonResponse({ error: 'sign_in_required' }, 401)
   if (!user.email) return jsonResponse({ error: 'email_address_required' }, 400)
+  const userEmail = user.email
 
   const { data: bookingId, error: bookingError } = await supabase.rpc('book_training_slot', {
     p_slot_id: body.slotId,
@@ -120,29 +121,31 @@ Deno.serve(async (request) => {
     return jsonResponse({ error: 'booking_failed' }, 500)
   }
 
-  const { data: booking, error: detailsError } = await supabase
-    .from('bookings')
-    .select('id, training_slots(session_name, training_date, starts_at, duration_minutes, location)')
-    .eq('id', bookingId)
-    .single()
+  EdgeRuntime.waitUntil((async () => {
+    const { data: booking, error: detailsError } = await supabase
+      .from('bookings')
+      .select('id, training_slots(session_name, training_date, starts_at, duration_minutes, location)')
+      .eq('id', bookingId)
+      .single()
 
-  if (detailsError || !booking?.training_slots) {
-    console.error('Booking was created, but its email details could not be loaded.', detailsError?.message)
-    return jsonResponse({ bookingId, emailSent: false })
-  }
+    if (detailsError || !booking?.training_slots) {
+      console.error('Booking was created, but its email details could not be loaded.', detailsError?.message)
+      return
+    }
 
-  const session = booking.training_slots as {
-    session_name: string
-    training_date: string
-    starts_at: string
-    duration_minutes: number
-    location: string
-  }
-  const emailSent = await sendConfirmationEmail(
-    user.email,
-    String(user.user_metadata.full_name ?? user.user_metadata.name ?? ''),
-    session,
-  )
+    const session = booking.training_slots as {
+      session_name: string
+      training_date: string
+      starts_at: string
+      duration_minutes: number
+      location: string
+    }
+    await sendConfirmationEmail(
+      userEmail,
+      String(user.user_metadata.full_name ?? user.user_metadata.name ?? ''),
+      session,
+    )
+  })())
 
-  return jsonResponse({ bookingId, emailSent })
+  return jsonResponse({ bookingId })
 })

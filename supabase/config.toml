@@ -11,3 +11,6 @@ major_version = 15
 
 [functions.book-training]
 verify_jwt = true
+
+[functions.invite-team-member]
+verify_jwt = true

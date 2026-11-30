@@ -21,7 +21,7 @@ export default function BookingsScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <Text style={styles.eyebrow}>YOUR TIME ON THE PITCH</Text>
-          <Text style={styles.title}>My bookings<Text style={styles.period}>.</Text></Text>
+          <Text style={styles.title}>My bookings</Text>
           <Text style={styles.subtitle}>All your upcoming sessions, in one place.</Text>
         </View>
         <NoticeBanner notice={notice} onDismiss={clearNotice} />
@@ -51,7 +51,6 @@ const styles = StyleSheet.create({
   header: { gap: 6, marginBottom: 3 },
   eyebrow: { color: colors.muted, fontSize: 11, fontWeight: '700', letterSpacing: .4 },
   title: { color: colors.ink, fontFamily: 'Georgia', fontSize: 34, lineHeight: 41 },
-  period: { color: colors.rust },
   subtitle: { color: colors.muted, fontSize: 14, lineHeight: 21 },
   sectionHeading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', gap: 8 },
   sectionTitle: { marginTop: 4, color: colors.ink, fontFamily: 'Georgia', fontSize: 19, fontWeight: '700' },
