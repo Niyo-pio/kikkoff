@@ -65,4 +65,6 @@ The React Native Expo app lives in `mobile/`; it can be tested independently fro
 
 ## GitHub branches
 
-Keep the application in one repository. If the team prefers a branch per component, use short-lived branches such as `feature/member-auth`, `feature/training-booking`, and `feature/confirmation-email`, then merge them into the default branch. The current workspace has no Git installation or GitHub remote, so repository creation and branch publishing still need to be done in a Git-enabled environment.
+Keep the application in one repository. If the team prefers a branch per component, use short-lived branches such as `feature/member-auth`, `feature/training-booking`, and `feature/confirmation-email`, then merge them into the default branch.
+
+The repository is hosted at [Niyo-pio/kikkoff](https://github.com/Niyo-pio/kikkoff) and `main` is the default branch. Work is done on short-lived branches and merged into `main` before release.

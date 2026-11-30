@@ -14,6 +14,11 @@ export function formatTime(time: string) {
   return `${hour}:${String(minutes).padStart(2, '0')} ${suffix}`
 }
 
+export function todayKey() {
+  const now = new Date()
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+}
+
 export function firstName(name: string | null | undefined, email?: string | null) {
   return name?.trim().split(/\s+/)[0] || email?.split('@')[0] || 'there'
 }

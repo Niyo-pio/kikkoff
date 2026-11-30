@@ -1,27 +1,28 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { router } from 'expo-router'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import { BookingCard } from '../../components/BookingCard'
 import { EmptyState } from '../../components/EmptyState'
 import { NoticeBanner } from '../../components/NoticeBanner'
 import { Screen } from '../../components/Screen'
+import { todayKey } from '../../lib/format'
 import { useMember } from '../../providers/MemberProvider'
 import { colors } from '../../theme'
 
 export default function BookingsScreen() {
   const { bookings, loading, notice, clearNotice } = useMember()
-  const upcoming = useMemo(() => {
-    const now = new Date()
-    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
-    return bookings.filter((booking) => booking.slot.training_date >= today)
-  }, [bookings])
+  const [today] = useState(() => todayKey())
+  const upcoming = useMemo(
+    () => bookings.filter((booking) => booking.slot.training_date >= today),
+    [bookings, today],
+  )
 
   return (
     <Screen>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <Text style={styles.eyebrow}>YOUR TIME ON THE PITCH</Text>
-          <Text style={styles.title}>My bookings</Text>
+          <Text style={styles.title}>My bookings<Text style={styles.period}>.</Text></Text>
           <Text style={styles.subtitle}>All your upcoming sessions, in one place.</Text>
         </View>
         <NoticeBanner notice={notice} onDismiss={clearNotice} />
@@ -51,6 +52,7 @@ const styles = StyleSheet.create({
   header: { gap: 6, marginBottom: 3 },
   eyebrow: { color: colors.muted, fontSize: 11, fontWeight: '700', letterSpacing: .4 },
   title: { color: colors.ink, fontFamily: 'Georgia', fontSize: 34, lineHeight: 41 },
+  period: { color: colors.rust },
   subtitle: { color: colors.muted, fontSize: 14, lineHeight: 21 },
   sectionHeading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', gap: 8 },
   sectionTitle: { marginTop: 4, color: colors.ink, fontFamily: 'Georgia', fontSize: 19, fontWeight: '700' },
