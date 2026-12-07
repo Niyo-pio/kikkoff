@@ -2294,3 +2294,174 @@
 .card-date-row .card-date {
   margin-bottom: 0;
 }
+
+.admin-hint-ok {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  font-weight: 500;
+}
+
+.booking-actions-confirm {
+  align-items: center;
+}
+
+.booking-confirm-text {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.member-action-solid {
+  border-color: #9b3d2a;
+  background: #9b3d2a;
+  color: #ffffff;
+}
+
+.member-action-solid:hover:not(:disabled) {
+  background: #833222;
+}
+
+.session-capacity-low strong,
+.session-capacity-low span {
+  color: #a4502f;
+}
+
+/* Placeholder cards while the schedule loads */
+.skeleton-list {
+  display: grid;
+  gap: 10px;
+}
+
+.skeleton-card {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.skeleton-bar {
+  display: block;
+  width: 55%;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #eceee9 25%, #f5f6f3 50%, #eceee9 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-bar-short {
+  width: 22%;
+}
+
+.skeleton-bar-title {
+  width: 38%;
+  height: 18px;
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bar {
+    animation: none;
+  }
+}
+
+/* Admin onboarding on the overview while the club is still empty */
+.setup-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-bottom: 22px;
+  padding: 20px 22px;
+  border: 1px solid #cfdcc8;
+  border-radius: 12px;
+  background: #edf3e8;
+}
+
+.setup-card > div {
+  flex: 1 1 260px;
+}
+
+.setup-card h2 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.setup-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.setup-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.setup-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.setup-steps li > span {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  border: 1px solid #b9c9b0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.setup-steps .setup-done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.setup-steps .setup-done > span {
+  border-color: var(--green);
+  background: var(--green);
+  color: #ffffff;
+}
+
+.mobile-tab-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.mobile-tab-count {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  display: grid;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--green);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
