@@ -15,7 +15,6 @@ import {
   Plus,
   Send,
   ShieldCheck,
-  Sparkles,
   Star,
   UsersRound,
   X,
@@ -29,6 +28,14 @@ import type { Booking, Club, MemberFeedback, Playground, Testimonial, TrainingSl
 import './App.css'
 
 type Screen = 'overview' | 'training' | 'bookings' | 'support' | 'admin'
+type ClubAccount = {
+  id: string
+  email: string
+  display_name: string
+  role: string
+  created_at: string
+  last_sign_in_at: string | null
+}
 type UnassignedSlot = Pick<TrainingSlot, 'session_name' | 'training_date' | 'starts_at' | 'duration_minutes' | 'capacity' | 'location'> & { id: string }
 
 const navigation: { id: Screen; label: string; icon: typeof CalendarDays }[] = [
@@ -412,13 +419,6 @@ function App() {
           </button>
         </div>
 
-        <div className="club-switcher">
-          <span className="club-crest"><span>FC</span></span>
-          <span className="club-copy"><strong>Your Club</strong><small>Members' area</small></span>
-          <ChevronRight className="club-chevron" size={16} />
-        </div>
-
-        <p className="nav-caption">YOUR CLUB</p>
         <nav className="side-nav" aria-label="Main navigation">
           {visibleNavigation.map(({ id, label, icon: Icon }) => (
             <button
@@ -438,13 +438,6 @@ function App() {
             </button>
           ))}
         </nav>
-
-        <div className="sidebar-note">
-          <div className="note-icon"><UsersRound size={16} /></div>
-          <strong>Good football starts here.</strong>
-          <p>See you out on the pitch.</p>
-          <span className="note-ball" aria-hidden="true">⚽</span>
-        </div>
 
         <div className="member-profile">
           <span className="avatar">{initials(user)}</span>
@@ -466,7 +459,7 @@ function App() {
           <button type="button" className="icon-button mobile-menu-button" onClick={() => setMobileMenuOpen(true)} aria-label="Open navigation">
             <Menu size={21} />
           </button>
-          <p className="breadcrumb">Your Club <span>/</span> {navigation.find((item) => item.id === screen)?.label}</p>
+          <p className="breadcrumb">{navigation.find((item) => item.id === screen)?.label}</p>
           <div className="topbar-right">
             <span className="today-label">{new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(now)}</span>
             <span className="avatar avatar-small">{initials(user)}</span>
@@ -534,6 +527,7 @@ function App() {
           )}
           {screen === 'admin' && isAdmin && (
             <Admin
+              memberId={user.id}
               clubs={clubs}
               playgrounds={playgrounds}
               onRefresh={refreshMemberData}
@@ -544,13 +538,12 @@ function App() {
         </div>
 
         <footer className="page-footer">
-          <span>Your football club</span>
+          <span>© {now.getFullYear()} Kickoffs</span>
           <button type="button" className="footer-support" onClick={() => setScreen('support')}>Report a problem or leave a testimonial</button>
           <nav className="legal-links" aria-label="Legal">
             <a href="/privacy-policy.html">Privacy policy</a>
             <a href="/terms-of-service.html">Terms of service</a>
           </nav>
-          <AiCredit />
         </footer>
       </main>
 
@@ -571,49 +564,6 @@ function BrandMark() {
     <span className="brand-mark" aria-hidden="true">
       <span className="brand-mark-line" />
     </span>
-  )
-}
-
-function AiCredit() {
-  const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    if (!open) return
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setOpen(false)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [open])
-
-  return (
-    <>
-      <button
-        type="button"
-        className="ai-credit"
-        onClick={() => setOpen(true)}
-        aria-haspopup="dialog"
-        aria-label="Built with AI. Read about this app."
-      >
-        <Sparkles size={12} /> Built with AI
-      </button>
-      {open && (
-        <div className="about-scrim" onClick={() => setOpen(false)}>
-          <div
-            className="about-note"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="about-note-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <p className="eyebrow eyebrow-dark">ABOUT THIS APP</p>
-            <h2 id="about-note-title">Built with AI</h2>
-            <p>Kickoffs was designed and built with AI assistance, then run by the club. Session, booking, and member data live in the club’s own Supabase project.</p>
-            <button type="button" className="button-dark" onClick={() => setOpen(false)}>Close</button>
-          </div>
-        </div>
-      )}
-    </>
   )
 }
 
@@ -648,7 +598,6 @@ function SignInScreen({ configured, error, onSignIn }: { configured: boolean; er
               </button>
               {error && <p className="signin-error" role="alert">{error}</p>}
               <p className="privacy-note"><ShieldCheck size={15} /> Only club members can book sessions.</p>
-              <p className="signin-admin-hint">Club admins use the same sign-in. Admin tools appear once your account has the admin role.</p>
               {testimonial && (
                 <blockquote className="signin-testimonial">
                   <span aria-label={`${testimonial.rating} out of 5 stars`} className="testimonial-stars">{'★'.repeat(testimonial.rating ?? 0)}</span>
@@ -665,15 +614,10 @@ function SignInScreen({ configured, error, onSignIn }: { configured: boolean; er
             </div>
           )}
         </div>
-        <div className="signin-bottom">
-          <span>Good to have you here.</span>
-          <span>YOUR CLUB / YOUR GAME</span>
-        </div>
         <nav className="legal-links signin-legal-links" aria-label="Legal">
           <a href="/privacy-policy.html">Privacy policy</a>
           <a href="/terms-of-service.html">Terms of service</a>
         </nav>
-        <AiCredit />
       </section>
       <section className="signin-art" aria-label="Football pitch illustration">
         <div className="pitch-frame">
@@ -684,7 +628,6 @@ function SignInScreen({ configured, error, onSignIn }: { configured: boolean; er
           <div className="pitch-goal pitch-goal-top" />
           <div className="pitch-goal pitch-goal-bottom" />
         </div>
-        <div className="art-stamp">R<br /><span>F</span><br />C</div>
       </section>
     </main>
   )
@@ -751,8 +694,8 @@ function Overview({
             <span className="card-box card-box-left" /><span className="card-box card-box-right" />
           </div>
           <div className="pitch-card-content">
-            <h2>{nextBooking ? 'You’re back on the pitch.' : 'The pitch is calling.'}</h2>
-            <p>{nextBooking ? 'Your next session is all set. Bring your boots and your best.' : 'Find a session that fits your week and save your place.'}</p>
+            <h2>{nextBooking ? 'Your next session' : featuredSlot ? 'Next open session' : 'No sessions this week'}</h2>
+            <p>{nextBooking ? `${nextBooking.slot.location} · ${nextBooking.slot.duration_minutes} min` : featuredSlot ? 'Book a place before it fills up.' : 'Use the arrows to check other weeks.'}</p>
             {nextBooking ? (
               <div className="featured-session">
                 <span className="featured-date">{formatDate(nextBooking.slot.training_date, { weekday: 'short', day: 'numeric' })}</span>
@@ -765,9 +708,7 @@ function Overview({
                 <span className="featured-divider" />
                 <span><strong>{formatTime(featuredSlot.starts_at)}</strong><small>{featuredSlot.session_name}</small></span>
               </div>
-            ) : (
-              <span className="no-session">More sessions are being added soon.</span>
-            )}
+            ) : null}
             <button type="button" className="button-lime" onClick={onViewTraining}>
               {nextBooking ? 'See all sessions' : 'Find a session'} <ArrowRight size={17} />
             </button>
@@ -775,17 +716,14 @@ function Overview({
         </div>
 
         <div className="member-card">
-          <div className="member-card-top"><span className="card-kicker card-kicker-muted">YOUR SEASON</span></div>
-          <div className="season-number">{String(bookings.length).padStart(2, '0')}<span> sessions<br />booked ahead</span></div>
-          <div className="member-card-bottom"><span>Every session counts.</span><UsersRound size={18} /></div>
-          <div className="member-progress"><span style={{ width: `${Math.min(bookings.length * 18, 100)}%` }} /></div>
-          <p className="member-card-note">{bookings.length === 0 ? 'Your season starts with one booking.' : 'Keep finding time for the game.'}</p>
+          <div className="season-number">{bookings.length}<span> upcoming<br />{bookings.length === 1 ? 'booking' : 'bookings'}</span></div>
+          <button type="button" className="text-link" onClick={onViewBookings}>View bookings <ArrowRight size={16} /></button>
         </div>
       </section>
 
       <section className="section-block">
         <div className="section-heading">
-          <div><p className="eyebrow eyebrow-dark">GET OUT THERE</p><h2>Coming up at the club</h2></div>
+          <div><h2>Coming up at the club</h2></div>
           <button type="button" className="text-link" onClick={onViewTraining}>All training <ArrowRight size={16} /></button>
         </div>
         {loading ? <LoadingLine /> : weekSlots.length > 0 ? (
@@ -801,7 +739,7 @@ function Overview({
 
       <section className="next-bookings-row">
         <div className="section-heading compact-heading">
-          <div><p className="eyebrow eyebrow-dark">LOCKED IN</p><h2>Your next booking</h2></div>
+          <div><h2>Your next booking</h2></div>
           <button type="button" className="text-link" onClick={onViewBookings}>My bookings <ArrowRight size={16} /></button>
         </div>
         {loading ? <LoadingLine /> : bookings[0] ? (
@@ -856,15 +794,13 @@ function Training({
     <>
       <section className="welcome-row page-title-row">
         <div>
-          <p className="eyebrow eyebrow-dark">MAKE A LITTLE ROOM FOR FOOTBALL</p>
           <h1>Training</h1>
-          <p className="welcome-subtitle">Choose a session, book your spot, and we’ll see you there.</p>
+          <p className="welcome-subtitle">Pick a session and book your place.</p>
         </div>
-        <div className="week-chip"><Clock3 size={16} /><span>Open sessions</span></div>
       </section>
       <section className="section-block training-page-list">
         <div className="section-heading">
-          <div><p className="eyebrow eyebrow-dark">UP NEXT</p><h2>Find your next session</h2></div>
+          <div><h2>Find your next session</h2></div>
           <span className="sessions-count">{filteredSlots.length} {filteredSlots.length === 1 ? 'session' : 'sessions'} available</span>
         </div>
         <div className="schedule-filters">
@@ -915,12 +851,14 @@ function Training({
 }
 
 function Admin({
+  memberId,
   clubs,
   playgrounds,
   onRefresh,
   onError,
   onSuccess,
 }: {
+  memberId: string
   clubs: Club[]
   playgrounds: Playground[]
   onRefresh: () => Promise<void>
@@ -943,6 +881,9 @@ function Admin({
   const [memberFeedback, setMemberFeedback] = useState<MemberFeedback[]>([])
   const [feedbackError, setFeedbackError] = useState('')
   const [busyFeedbackId, setBusyFeedbackId] = useState<string | null>(null)
+  const [accounts, setAccounts] = useState<ClubAccount[]>([])
+  const [accountsError, setAccountsError] = useState('')
+  const [busyAccountId, setBusyAccountId] = useState<string | null>(null)
   const [unassignedSlots, setUnassignedSlots] = useState<UnassignedSlot[]>([])
   const [unassignedSlotId, setUnassignedSlotId] = useState('')
   const [unassignedClubId, setUnassignedClubId] = useState('')
@@ -963,11 +904,14 @@ function Admin({
         .gte('training_date', today)
         .order('training_date')
         .order('starts_at'),
-    ]).then(([feedbackResult, slotsResult]) => {
+      supabase.rpc('list_club_accounts'),
+    ]).then(([feedbackResult, slotsResult, accountsResult]) => {
       if (feedbackResult.error) setFeedbackError(feedbackResult.error.message)
       else setMemberFeedback(feedbackResult.data ?? [])
       if (slotsResult.error) setFeedbackError(slotsResult.error.message)
       else setUnassignedSlots(slotsResult.data ?? [])
+      if (accountsResult.error) setAccountsError(accountsResult.error.message)
+      else setAccounts(accountsResult.data ?? [])
     })
   }, [today])
 
@@ -984,6 +928,39 @@ function Admin({
       feedbackItem.id === item.id ? { ...feedbackItem, status } : feedbackItem
     )))
     setBusyFeedbackId(null)
+  }
+
+  async function setMemberAdmin(account: ClubAccount, makeAdmin: boolean) {
+    if (!supabase) return
+    setBusyAccountId(account.id)
+    setAccountsError('')
+
+    const { data, error } = await supabase.rpc('set_club_member_admin', {
+      target_id: account.id,
+      make_admin: makeAdmin,
+    })
+    if (error) {
+      setAccountsError(
+        error.message.includes('cannot_change_own_role')
+          ? 'You cannot change your own admin access. Ask another admin to do it.'
+          : error.message,
+      )
+      setBusyAccountId(null)
+      return
+    }
+    if (!data) {
+      setAccountsError('That account is no longer available. Refresh and try again.')
+      setBusyAccountId(null)
+      return
+    }
+
+    setAccounts((current) => current.map((item) => (
+      item.id === account.id ? { ...item, role: makeAdmin ? 'admin' : 'member' } : item
+    )))
+    onSuccess(makeAdmin
+      ? `${account.display_name} is now a club admin. They will see the admin tools after signing in again.`
+      : `${account.display_name} is now a club member.`)
+    setBusyAccountId(null)
   }
 
   async function refreshAfterAdminChange() {
@@ -1016,8 +993,8 @@ function Admin({
     setUnassignedSlots((current) => current.filter((slot) => slot.id !== unassignedSlotId))
     setUnassignedSlotId('')
     onSuccess('Existing session linked to the selected club and playground.')
-    await refreshAfterAdminChange()
     setBusy(false)
+    void refreshAfterAdminChange()
   }
 
   async function createClub(event: FormEvent<HTMLFormElement>) {
@@ -1032,8 +1009,8 @@ function Admin({
     }
     setClubName('')
     onSuccess('Football club added.')
-    await refreshAfterAdminChange()
     setBusy(false)
+    void refreshAfterAdminChange()
   }
 
   async function createPlayground(event: FormEvent<HTMLFormElement>) {
@@ -1052,8 +1029,8 @@ function Admin({
     setPlaygroundName('')
     setPlaygroundAddress('')
     onSuccess('Playground added.')
-    await refreshAfterAdminChange()
     setBusy(false)
+    void refreshAfterAdminChange()
   }
 
   async function createSession(event: FormEvent<HTMLFormElement>) {
@@ -1083,8 +1060,8 @@ function Admin({
     setSessionName('')
     setSessionDate('')
     onSuccess('Training session added to the club calendar.')
-    await refreshAfterAdminChange()
     setBusy(false)
+    void refreshAfterAdminChange()
   }
 
   async function inviteMember(event: FormEvent<HTMLFormElement>) {
@@ -1120,9 +1097,8 @@ function Admin({
     <>
       <section className="welcome-row page-title-row">
         <div>
-          <p className="eyebrow eyebrow-dark">CLUB ADMINISTRATION</p>
           <h1>Manage your club</h1>
-          <p className="welcome-subtitle">Set up clubs, playgrounds, sessions, and member invitations.</p>
+          <p className="welcome-subtitle">Clubs, playgrounds, sessions and member invitations.</p>
         </div>
       </section>
       <section className="admin-grid" aria-label="Club administration">
@@ -1177,9 +1153,51 @@ function Admin({
           {clubs.length === 0 && <p className="admin-hint">Add a football club before inviting members.</p>}
         </form>
       </section>
+      <section className="admin-members">
+        <div className="section-heading">
+          <div><h2>Team members</h2></div>
+          <span className="sessions-count">{accounts.length} {accounts.length === 1 ? 'account' : 'accounts'}</span>
+        </div>
+        {accountsError ? (
+          <div className="notice notice-error" role="alert">{accountsError}</div>
+        ) : accounts.length > 0 ? (
+          <div className="members-list">
+            {accounts.map((account) => {
+              const isSelf = account.id === memberId
+              const isAccountAdmin = account.role === 'admin'
+              return (
+                <article className="member-row" key={account.id}>
+                  <div className="member-identity">
+                    <strong>{account.display_name}{isSelf && <span className="member-you">You</span>}</strong>
+                    <span>{account.email}</span>
+                    <small>
+                      Joined {formatDate(account.created_at.slice(0, 10))}
+                      {account.last_sign_in_at
+                        ? ` · Last seen ${formatDate(account.last_sign_in_at.slice(0, 10))}`
+                        : ' · Has not signed in yet'}
+                    </small>
+                  </div>
+                  <span className={`member-role ${isAccountAdmin ? 'member-role-admin' : ''}`}>{isAccountAdmin ? 'Admin' : 'Member'}</span>
+                  <button
+                    type="button"
+                    className="member-action"
+                    disabled={isSelf || busyAccountId === account.id}
+                    title={isSelf ? 'Another admin has to change your own access.' : undefined}
+                    onClick={() => void setMemberAdmin(account, !isAccountAdmin)}
+                  >
+                    {busyAccountId === account.id ? 'Saving…' : isAccountAdmin ? 'Remove admin' : 'Make admin'}
+                  </button>
+                </article>
+              )
+            })}
+          </div>
+        ) : (
+          <EmptyState title="No accounts yet" detail="Members appear here after they sign in or are invited." />
+        )}
+      </section>
       <section className="admin-inbox">
         <div className="section-heading">
-          <div><p className="eyebrow eyebrow-dark">MEMBER MESSAGES</p><h2>Issues and testimonials</h2></div>
+          <div><h2>Issues and testimonials</h2></div>
           <span className="sessions-count">{memberFeedback.length} {memberFeedback.length === 1 ? 'message' : 'messages'}</span>
         </div>
         {feedbackError ? (
@@ -1280,7 +1298,6 @@ function Support({
     <>
       <section className="welcome-row page-title-row">
         <div>
-          <p className="eyebrow eyebrow-dark">WE’RE HERE TO HELP</p>
           <h1>Contact admin</h1>
           <p className="welcome-subtitle">Tell the club about a problem or share your experience.</p>
         </div>
@@ -1305,7 +1322,7 @@ function Support({
       </section>
       <section className="section-block support-history">
         <div className="section-heading">
-          <div><p className="eyebrow eyebrow-dark">YOUR MESSAGES</p><h2>Recent submissions</h2></div>
+          <div><h2>Recent submissions</h2></div>
         </div>
         {feedback.length > 0 ? (
           <div className="admin-inbox-list">
@@ -1333,7 +1350,6 @@ function Bookings({ bookings, loading, onFindTraining }: { bookings: Booking[]; 
     <>
       <section className="welcome-row page-title-row">
         <div>
-          <p className="eyebrow eyebrow-dark">YOUR TIME ON THE PITCH</p>
           <h1>My bookings</h1>
           <p className="welcome-subtitle">All your upcoming sessions, in one place.</p>
         </div>
@@ -1341,7 +1357,7 @@ function Bookings({ bookings, loading, onFindTraining }: { bookings: Booking[]; 
       </section>
       <section className="section-block bookings-page-list">
         <div className="section-heading">
-          <div><p className="eyebrow eyebrow-dark">COMING UP</p><h2>Confirmed sessions</h2></div>
+          <div><h2>Confirmed sessions</h2></div>
           <button type="button" className="text-link" onClick={onFindTraining}>Find training <ArrowRight size={16} /></button>
         </div>
         {loading ? <LoadingLine /> : bookings.length > 0 ? (

@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import { router } from 'expo-router'
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { ArrowRight, LogOut, MapPin, UsersRound } from 'lucide-react-native'
-import { AiCredit } from '../../components/AiCredit'
 import { BookingCard } from '../../components/BookingCard'
 import { Brand } from '../../components/Brand'
 import { EmptyState } from '../../components/EmptyState'
@@ -45,7 +44,6 @@ export default function HomeScreen() {
         <NoticeBanner notice={notice} onDismiss={clearNotice} />
 
         <View style={styles.welcome}>
-          <Text style={styles.eyebrow}>YOUR CLUB, YOUR CALENDAR</Text>
           <Text style={styles.title}>Good to see you, {name}.</Text>
           <Text style={styles.subtitle}>A little time on the pitch goes a long way.</Text>
         </View>
@@ -104,7 +102,6 @@ export default function HomeScreen() {
 
         <View style={styles.sectionHeading}>
           <View>
-            <Text style={styles.eyebrow}>GET OUT THERE</Text>
             <Text style={styles.sectionTitle}>Coming up at the club</Text>
           </View>
           <Pressable onPress={() => router.push('/training')} accessibilityRole="button" style={styles.textLink}>
@@ -127,7 +124,6 @@ export default function HomeScreen() {
 
         <View style={[styles.sectionHeading, styles.bookingHeading]}>
           <View>
-            <Text style={styles.eyebrow}>LOCKED IN</Text>
             <Text style={styles.sectionTitle}>Your next booking</Text>
           </View>
           <Pressable onPress={() => router.push('/bookings')} accessibilityRole="button" style={styles.textLink}>
@@ -140,7 +136,6 @@ export default function HomeScreen() {
         ) : (
           <EmptyState title="No bookings yet" detail="Pick a session above to get started." action="Browse training" onAction={() => router.push('/training')} />
         )}
-        <AiCredit />
       </ScrollView>
     </Screen>
   )
@@ -151,7 +146,6 @@ const styles = StyleSheet.create({
   topbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 5 },
   signOut: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', borderRadius: 20, backgroundColor: colors.paper },
   welcome: { gap: 5, marginTop: 8, marginBottom: 3 },
-  eyebrow: { color: colors.muted, fontSize: 11, fontWeight: '700', letterSpacing: .4 },
   title: { color: colors.ink, fontFamily: 'Georgia', fontSize: 29, lineHeight: 36 },
   subtitle: { color: colors.muted, fontSize: 14, lineHeight: 20 },
   hero: { padding: 20, borderRadius: 15, backgroundColor: colors.green },
