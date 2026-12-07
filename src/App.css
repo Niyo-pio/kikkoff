@@ -972,7 +972,7 @@
 
 .schedule-filters {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 11px;
   margin-bottom: 20px;
 }
@@ -1437,18 +1437,7 @@
   color: #9ca596;
 }
 
-.booking-card-sport {
-  display: grid;
-  justify-items: center;
-  gap: 5px;
-  color: #929a88;
-}
 
-.booking-card-sport span {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .3px;
-}
 
 .no-bookings {
   display: flex;
@@ -2180,9 +2169,6 @@
     flex-basis: 53px;
   }
 
-  .booking-card-sport {
-    display: none;
-  }
 
   .booking-card-details h3 {
     margin-bottom: 7px;
@@ -2314,4 +2300,59 @@
 
 .week-today:hover {
   background: var(--green-dark);
+}
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.booking-actions-change {
+  flex: 1 1 340px;
+  align-items: center;
+}
+
+.booking-actions-change select {
+  min-width: 0;
+  min-height: 38px;
+  flex: 1 1 220px;
+  padding: 0 10px;
+  border: 1px solid #d8ddd1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+
+.booking-actions .button-dark {
+  min-height: 38px;
+  padding: 0 16px;
+}
+
+.member-action-danger {
+  border-color: #ecd0c7;
+  color: #9b3d2a;
+}
+
+.member-action-danger:hover:not(:disabled) {
+  background: #fdf1ed;
+}
+
+@media (max-width: 620px) {
+  .booking-card {
+    flex-wrap: wrap;
+  }
+
+  .booking-card .booking-actions,
+  .admin-booking-row .booking-actions {
+    flex-basis: 100%;
+  }
+
+  .booking-actions .member-action {
+    flex: 1;
+    min-height: 40px;
+  }
 }

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { router } from 'expo-router'
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
-import { ArrowRight, LogOut, MapPin, UsersRound } from 'lucide-react-native'
+import { LogOut, MapPin, UsersRound } from 'lucide-react-native'
 import { BookingCard } from '../../components/BookingCard'
 import { Brand } from '../../components/Brand'
 import { EmptyState } from '../../components/EmptyState'
@@ -79,7 +79,6 @@ export default function HomeScreen() {
           ) : null}
           <Pressable accessibilityRole="button" onPress={() => router.push('/training')} style={styles.heroButton}>
             <Text style={styles.heroButtonText}>{upcomingBookings[0] ? 'See all sessions' : 'Find a session'}</Text>
-            <ArrowRight color={colors.greenDark} size={17} />
           </Pressable>
         </View>
 
@@ -106,7 +105,6 @@ export default function HomeScreen() {
           </View>
           <Pressable onPress={() => router.push('/training')} accessibilityRole="button" style={styles.textLink}>
             <Text style={styles.textLinkLabel}>All training</Text>
-            <ArrowRight color={colors.green} size={16} />
           </Pressable>
         </View>
 
@@ -128,7 +126,6 @@ export default function HomeScreen() {
           </View>
           <Pressable onPress={() => router.push('/bookings')} accessibilityRole="button" style={styles.textLink}>
             <Text style={styles.textLinkLabel}>My bookings</Text>
-            <ArrowRight color={colors.green} size={16} />
           </Pressable>
         </View>
         {upcomingBookings[0] ? (

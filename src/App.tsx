@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import {
-  ArrowRight,
   Building2,
   CalendarDays,
   Check,
@@ -36,7 +35,20 @@ type ClubAccount = {
   created_at: string
   last_sign_in_at: string | null
 }
-type UnassignedSlot = Pick<TrainingSlot, 'session_name' | 'training_date' | 'starts_at' | 'duration_minutes' | 'capacity' | 'location'> & { id: string }
+type AdminBooking = {
+  booking_id: string
+  member_id: string
+  member_name: string
+  member_email: string
+  slot_id: string
+  training_date: string
+  starts_at: string
+  duration_minutes: number
+  location: string
+  club_name: string | null
+  playground_name: string | null
+}
+type UnassignedSlot = Pick<TrainingSlot, 'training_date' | 'starts_at' | 'duration_minutes' | 'capacity' | 'location'> & { id: string }
 
 const navigation: { id: Screen; label: string; icon: typeof CalendarDays }[] = [
   { id: 'overview', label: 'Overview', icon: CalendarDays },
@@ -84,6 +96,23 @@ function dateKey(date: Date) {
   return `${year}-${month}-${day}`
 }
 
+const bookingErrors: Record<string, string> = {
+  booking_exists: 'That member already has a place in that session.',
+  booking_not_found: 'That booking no longer exists. Refresh and try again.',
+  slot_full: 'That session has just filled up. Please choose another one.',
+  slot_has_passed: 'That session has already started.',
+  slot_not_found: 'That session is no longer available. Please refresh and try again.',
+}
+
+function bookingErrorText(message: string) {
+  const code = Object.keys(bookingErrors).find((key) => message.includes(key))
+  return code ? bookingErrors[code] : message
+}
+
+function slotLabel(slot: Pick<TrainingSlot, 'training_date' | 'starts_at' | 'club_name' | 'playground_name' | 'location'>) {
+  return `${formatDate(slot.training_date)} · ${formatTime(slot.starts_at)} · ${slot.club_name ?? slot.playground_name ?? slot.location}`
+}
+
 async function fetchMemberData(memberId: string) {
   const client = supabase
   if (!client) throw new Error('Supabase is not configured.')
@@ -92,7 +121,7 @@ async function fetchMemberData(memberId: string) {
     client.rpc('get_available_training_slots'),
     client
       .from('bookings')
-      .select('id, slot_id, status, created_at, training_slots!bookings_slot_id_fkey(id, session_name, training_date, starts_at, duration_minutes, capacity, location)')
+      .select('id, slot_id, status, created_at, training_slots!bookings_slot_id_fkey(id, training_date, starts_at, duration_minutes, capacity, location, club_id, playground_id)')
       .eq('member_id', memberId)
       .eq('status', 'confirmed'),
     client.from('clubs').select('id, name').order('name'),
@@ -134,6 +163,7 @@ function App() {
   const [feedback, setFeedback] = useState<MemberFeedback[]>([])
   const [loadedMemberId, setLoadedMemberId] = useState<string | null>(null)
   const [busySlot, setBusySlot] = useState<string | null>(null)
+  const [busyBooking, setBusyBooking] = useState<string | null>(null)
   const [message, setMessage] = useState<{ text: string; kind: 'success' | 'error' } | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [signInError, setSignInError] = useState('')
@@ -315,6 +345,39 @@ function App() {
     setClaimingAdmin(false)
   }
 
+  async function cancelBooking(bookingId: string) {
+    if (!supabase) return false
+    setBusyBooking(bookingId)
+    setMessage(null)
+    const { error } = await supabase.rpc('cancel_booking', { p_booking_id: bookingId })
+    setBusyBooking(null)
+    if (error) {
+      setMessage({ text: bookingErrorText(error.message), kind: 'error' })
+      return false
+    }
+    setBookings((current) => current.filter((booking) => booking.id !== bookingId))
+    setMessage({ text: 'Your booking was cancelled.', kind: 'success' })
+    void refreshMemberData().catch(() => undefined)
+    return true
+  }
+
+  async function changeBooking(bookingId: string, newSlotId: string) {
+    if (!supabase) return false
+    setBusyBooking(bookingId)
+    setMessage(null)
+    const { error } = await supabase.rpc('change_booking', { p_booking_id: bookingId, p_new_slot_id: newSlotId })
+    if (error) {
+      setBusyBooking(null)
+      setMessage({ text: bookingErrorText(error.message), kind: 'error' })
+      return false
+    }
+    const newSlot = slots.find((slot) => slot.slot_id === newSlotId)
+    setMessage({ text: newSlot ? `Your booking moved to ${slotLabel(newSlot)}.` : 'Your booking was changed.', kind: 'success' })
+    await refreshMemberData().catch(() => undefined)
+    setBusyBooking(null)
+    return true
+  }
+
   async function bookSlot(slot: TrainingSlot) {
     if (!supabase) return
     setBusySlot(slot.slot_id)
@@ -357,12 +420,13 @@ function App() {
       created_at: new Date().toISOString(),
       slot: {
         id: slot.slot_id,
-        session_name: slot.session_name,
         training_date: slot.training_date,
         starts_at: slot.starts_at,
         duration_minutes: slot.duration_minutes,
         capacity: slot.capacity ?? 0,
         location: slot.location,
+        club_id: slot.club_id,
+        playground_id: slot.playground_id,
       },
     }
     setBookings((current) => [...current, confirmedBooking].sort(
@@ -514,7 +578,18 @@ function App() {
               onBook={(slot) => void bookSlot(slot)}
             />
           )}
-          {screen === 'bookings' && <Bookings bookings={upcomingBookings} loading={dataLoading} onFindTraining={() => setScreen('training')} />}
+          {screen === 'bookings' && (
+            <Bookings
+              bookings={upcomingBookings}
+              clubs={clubs}
+              slots={slots}
+              loading={dataLoading}
+              busyBooking={busyBooking}
+              onCancel={cancelBooking}
+              onChange={changeBooking}
+              onFindTraining={() => setScreen('training')}
+            />
+          )}
           {screen === 'support' && (
             <Support
               memberId={user.id}
@@ -531,6 +606,7 @@ function App() {
               memberId={user.id}
               clubs={clubs}
               playgrounds={playgrounds}
+              slots={slots}
               onRefresh={refreshMemberData}
               onError={(text) => setMessage({ text, kind: 'error' })}
               onSuccess={(text) => setMessage({ text, kind: 'success' })}
@@ -595,7 +671,7 @@ function SignInScreen({ configured, error, onSignIn }: { configured: boolean; er
               <button type="button" className="google-button" onClick={onSignIn}>
                 <GoogleMark />
                 <span>Continue with Google</span>
-                <ArrowRight size={18} />
+               
               </button>
               {error && <p className="signin-error" role="alert">{error}</p>}
               <p className="privacy-note"><ShieldCheck size={15} /> Only club members can book sessions.</p>
@@ -734,31 +810,31 @@ function Overview({
               <div className="featured-session">
                 <span className="featured-date">{formatDate(nextBooking.slot.training_date, { weekday: 'short', day: 'numeric' })}</span>
                 <span className="featured-divider" />
-                <span><strong>{formatTime(nextBooking.slot.starts_at)}</strong><small>{nextBooking.slot.session_name}</small></span>
+                <span><strong>{formatTime(nextBooking.slot.starts_at)}</strong><small>{nextBooking.slot.location}</small></span>
               </div>
             ) : featuredSlot ? (
               <div className="featured-session">
                 <span className="featured-date">{formatDate(featuredSlot.training_date, { weekday: 'short', day: 'numeric' })}</span>
                 <span className="featured-divider" />
-                <span><strong>{formatTime(featuredSlot.starts_at)}</strong><small>{featuredSlot.session_name}</small></span>
+                <span><strong>{formatTime(featuredSlot.starts_at)}</strong><small>{featuredSlot.club_name ?? featuredSlot.playground_name ?? featuredSlot.location}</small></span>
               </div>
             ) : null}
             <button type="button" className="button-lime" onClick={onViewTraining}>
-              {nextBooking ? 'See all sessions' : 'Find a session'} <ArrowRight size={17} />
+              {nextBooking ? 'See all sessions' : 'Find a session'}
             </button>
           </div>
         </div>
 
         <div className="member-card">
           <div className="season-number">{bookings.length}<span> upcoming<br />{bookings.length === 1 ? 'booking' : 'bookings'}</span></div>
-          <button type="button" className="text-link" onClick={onViewBookings}>View bookings <ArrowRight size={16} /></button>
+          <button type="button" className="text-link" onClick={onViewBookings}>View bookings</button>
         </div>
       </section>
 
       <section className="section-block">
         <div className="section-heading">
           <div><h2>Coming up at the club</h2></div>
-          <button type="button" className="text-link" onClick={onViewTraining}>All training <ArrowRight size={16} /></button>
+          <button type="button" className="text-link" onClick={onViewTraining}>All training</button>
         </div>
         {loading ? <LoadingLine /> : weekSlots.length > 0 ? (
           <div className="session-list">
@@ -774,17 +850,17 @@ function Overview({
       <section className="next-bookings-row">
         <div className="section-heading compact-heading">
           <div><h2>Your next booking</h2></div>
-          <button type="button" className="text-link" onClick={onViewBookings}>My bookings <ArrowRight size={16} /></button>
+          <button type="button" className="text-link" onClick={onViewBookings}>My bookings</button>
         </div>
         {loading ? <LoadingLine /> : bookings[0] ? (
           <div className="booking-strip">
             <span className="booking-calendar"><strong>{new Date(`${bookings[0].slot.training_date}T12:00:00`).getDate()}</strong><small>{new Intl.DateTimeFormat('en-GB', { month: 'short' }).format(new Date(`${bookings[0].slot.training_date}T12:00:00`)).toUpperCase()}</small></span>
-            <span className="booking-strip-copy"><strong>{bookings[0].slot.session_name}</strong><small>{formatDate(bookings[0].slot.training_date)} · {formatTime(bookings[0].slot.starts_at)} · {bookings[0].slot.location}</small></span>
+            <span className="booking-strip-copy"><strong>{bookings[0].slot.location}</strong><small>{formatDate(bookings[0].slot.training_date)} · {formatTime(bookings[0].slot.starts_at)} · {bookings[0].slot.duration_minutes} min</small></span>
             <span className="confirmed-pill"><Check size={14} /> Confirmed</span>
-            <button type="button" className="arrow-circle" onClick={onViewBookings} aria-label="View all bookings"><ArrowRight size={17} /></button>
+            <button type="button" className="arrow-circle" onClick={onViewBookings} aria-label="View all bookings"></button>
           </div>
         ) : (
-          <div className="empty-booking"><span className="empty-booking-icon"><CalendarDays size={20} /></span><span><strong>No bookings yet</strong><small>Pick a session above to get started.</small></span><button type="button" className="text-link" onClick={onViewTraining}>Browse training <ArrowRight size={15} /></button></div>
+          <div className="empty-booking"><span className="empty-booking-icon"><CalendarDays size={20} /></span><span><strong>No bookings yet</strong><small>Pick a session above to get started.</small></span><button type="button" className="text-link" onClick={onViewTraining}>Browse training</button></div>
         )}
       </section>
     </>
@@ -810,19 +886,11 @@ function Training({
 }) {
   const [clubFilter, setClubFilter] = useState('')
   const [playgroundFilter, setPlaygroundFilter] = useState('')
-  const [sessionFilter, setSessionFilter] = useState('')
   const bookedIds = new Set(bookings.map((booking) => booking.slot_id))
   const filteredSlots = slots.filter((slot) => (
     (!clubFilter || slot.club_id === clubFilter)
     && (!playgroundFilter || slot.playground_id === playgroundFilter)
-    && (!sessionFilter || slot.session_name === sessionFilter)
   ))
-  const groupedSlots = filteredSlots.reduce<Record<string, TrainingSlot[]>>((groups, slot) => {
-    groups[slot.training_date] ??= []
-    groups[slot.training_date].push(slot)
-    return groups
-  }, {})
-  const sessionNames = [...new Set(slots.map((slot) => slot.session_name))].sort()
 
   return (
     <>
@@ -852,34 +920,21 @@ function Training({
               {playgrounds.map((playground) => <option key={playground.id} value={playground.id}>{playground.name}</option>)}
             </select>
           </label>
-          <label>
-            <span>Session</span>
-            <select value={sessionFilter} onChange={(event) => setSessionFilter(event.target.value)}>
-              <option value="">All sessions</option>
-              {sessionNames.map((session) => <option key={session} value={session}>{session}</option>)}
-            </select>
-          </label>
         </div>
         {loading ? <LoadingLine /> : filteredSlots.length > 0 ? (
-          Object.entries(groupedSlots).map(([date, dateSlots]) => (
-            <div className="date-group" key={date}>
-              <h3>{formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' })}</h3>
-              <div className="session-list">
-                {dateSlots.map((slot) => (
-                  <SessionCard
-                    key={slot.slot_id}
-                    slot={slot}
-                    booked={bookedIds.has(slot.slot_id)}
-                    busy={busySlot === slot.slot_id}
-                    onBook={onBook}
-                  />
-                ))}
-              </div>
-            </div>
-          ))
-        ) : <EmptyState title="No matching sessions" detail="Try changing the club, playground, or session filters." />}
+          <div className="session-list">
+            {filteredSlots.map((slot) => (
+              <SessionCard
+                key={slot.slot_id}
+                slot={slot}
+                booked={bookedIds.has(slot.slot_id)}
+                busy={busySlot === slot.slot_id}
+                onBook={onBook}
+              />
+            ))}
+          </div>
+        ) : <EmptyState title="No matching sessions" detail="Try changing the club or playground filter." />}
       </section>
-      <div className="help-note"><span className="help-note-mark">i</span><span><strong>Need to change your plans?</strong> Speak to your team manager and they’ll help you update a booking.</span></div>
     </>
   )
 }
@@ -888,6 +943,7 @@ function Admin({
   memberId,
   clubs,
   playgrounds,
+  slots,
   onRefresh,
   onError,
   onSuccess,
@@ -895,14 +951,17 @@ function Admin({
   memberId: string
   clubs: Club[]
   playgrounds: Playground[]
+  slots: TrainingSlot[]
   onRefresh: () => Promise<void>
   onError: (text: string) => void
   onSuccess: (text: string) => void
 }) {
   const [clubName, setClubName] = useState('')
+  const [adminBookings, setAdminBookings] = useState<AdminBooking[]>([])
+  const [adminBookingsError, setAdminBookingsError] = useState('')
+  const [busyAdminBooking, setBusyAdminBooking] = useState<string | null>(null)
   const [playgroundName, setPlaygroundName] = useState('')
   const [playgroundAddress, setPlaygroundAddress] = useState('')
-  const [sessionName, setSessionName] = useState('')
   const [sessionDate, setSessionDate] = useState('')
   const [sessionTime, setSessionTime] = useState('17:30')
   const [sessionDuration, setSessionDuration] = useState('90')
@@ -933,13 +992,16 @@ function Admin({
         .order('created_at', { ascending: false }),
       supabase
         .from('training_slots')
-        .select('id, session_name, training_date, starts_at, duration_minutes, capacity, location')
+        .select('id, training_date, starts_at, duration_minutes, capacity, location')
         .is('club_id', null)
         .gte('training_date', today)
         .order('training_date')
         .order('starts_at'),
       supabase.rpc('list_club_accounts'),
-    ]).then(([feedbackResult, slotsResult, accountsResult]) => {
+      supabase.rpc('list_upcoming_bookings'),
+    ]).then(([feedbackResult, slotsResult, accountsResult, bookingsResult]) => {
+      if (bookingsResult.error) setAdminBookingsError(bookingsResult.error.message)
+      else setAdminBookings(bookingsResult.data ?? [])
       if (feedbackResult.error) setFeedbackError(feedbackResult.error.message)
       else setMemberFeedback(feedbackResult.data ?? [])
       if (slotsResult.error) setFeedbackError(slotsResult.error.message)
@@ -962,6 +1024,69 @@ function Admin({
       feedbackItem.id === item.id ? { ...feedbackItem, status } : feedbackItem
     )))
     setBusyFeedbackId(null)
+  }
+
+  async function reloadAdminBookings() {
+    if (!supabase) return
+    const { data, error } = await supabase.rpc('list_upcoming_bookings')
+    if (error) setAdminBookingsError(error.message)
+    else {
+      setAdminBookingsError('')
+      setAdminBookings(data ?? [])
+    }
+  }
+
+  async function adminCancelBooking(booking: AdminBooking) {
+    if (!supabase) return false
+    setBusyAdminBooking(booking.booking_id)
+    const { error } = await supabase.rpc('cancel_booking', { p_booking_id: booking.booking_id })
+    setBusyAdminBooking(null)
+    if (error) {
+      onError(bookingErrorText(error.message))
+      return false
+    }
+    setAdminBookings((current) => current.filter((item) => item.booking_id !== booking.booking_id))
+    onSuccess(`Cancelled ${booking.member_name}'s booking.`)
+    void refreshAfterAdminChange()
+    return true
+  }
+
+  async function adminChangeBooking(booking: AdminBooking, newSlotId: string) {
+    if (!supabase) return false
+    setBusyAdminBooking(booking.booking_id)
+    const { error } = await supabase.rpc('change_booking', { p_booking_id: booking.booking_id, p_new_slot_id: newSlotId })
+    if (error) {
+      setBusyAdminBooking(null)
+      onError(bookingErrorText(error.message))
+      return false
+    }
+    await reloadAdminBookings()
+    setBusyAdminBooking(null)
+    const newSlot = slots.find((slot) => slot.slot_id === newSlotId)
+    onSuccess(`Moved ${booking.member_name} to ${newSlot ? slotLabel(newSlot) : 'the new session'}.`)
+    void refreshAfterAdminChange()
+    return true
+  }
+
+  async function removeMember(account: ClubAccount) {
+    if (!supabase) return
+    if (!window.confirm(`Remove ${account.display_name}? Their account, bookings and messages will be deleted.`)) return
+    setBusyAccountId(account.id)
+    setAccountsError('')
+    const { error } = await supabase.rpc('remove_club_member', { target_id: account.id })
+    setBusyAccountId(null)
+    if (error) {
+      setAccountsError(
+        error.message.includes('cannot_remove_admin') ? 'Remove admin access first, then remove the member.'
+          : error.message.includes('cannot_remove_self') ? 'You cannot remove your own account.'
+            : error.message,
+      )
+      return
+    }
+    setAccounts((current) => current.filter((item) => item.id !== account.id))
+    setAdminBookings((current) => current.filter((item) => item.member_id !== account.id))
+    onSuccess(`${account.display_name} was removed from the club.`)
+    void refreshAfterAdminChange()
   }
 
   async function setMemberAdmin(account: ClubAccount, makeAdmin: boolean) {
@@ -1077,7 +1202,6 @@ function Admin({
     }
     setBusy(true)
     const { error } = await supabase.from('training_slots').insert({
-      session_name: sessionName.trim(),
       training_date: sessionDate,
       starts_at: sessionTime,
       duration_minutes: Number(sessionDuration),
@@ -1091,7 +1215,6 @@ function Admin({
       setBusy(false)
       return
     }
-    setSessionName('')
     setSessionDate('')
     onSuccess('Training session added to the club calendar.')
     setBusy(false)
@@ -1154,7 +1277,6 @@ function Admin({
         <form className="admin-form" onSubmit={(event) => void createSession(event)}>
           <span className="admin-form-icon"><CalendarDays size={18} /></span>
           <h2>Schedule a session</h2>
-          <label>Session name<input required value={sessionName} onChange={(event) => setSessionName(event.target.value)} placeholder="First team training" /></label>
           <div className="admin-form-row">
             <label>Date<input required type="date" min={today} value={sessionDate} onChange={(event) => setSessionDate(event.target.value)} /></label>
             <label>Start time<input required type="time" value={sessionTime} onChange={(event) => setSessionTime(event.target.value)} /></label>
@@ -1171,7 +1293,7 @@ function Admin({
         <form className="admin-form" onSubmit={(event) => void assignExistingSession(event)}>
           <span className="admin-form-icon"><CalendarDays size={18} /></span>
           <h2>Link an existing session</h2>
-          <label>Unassigned session<select required value={unassignedSlotId} onChange={(event) => setUnassignedSlotId(event.target.value)}><option value="">Choose a session</option>{unassignedSlots.map((slot) => <option key={slot.id} value={slot.id}>{formatDate(slot.training_date)} · {formatTime(slot.starts_at)} · {slot.session_name}</option>)}</select></label>
+          <label>Unassigned session<select required value={unassignedSlotId} onChange={(event) => setUnassignedSlotId(event.target.value)}><option value="">Choose a session</option>{unassignedSlots.map((slot) => <option key={slot.id} value={slot.id}>{formatDate(slot.training_date)} · {formatTime(slot.starts_at)} · {slot.location}</option>)}</select></label>
           <label>Football club<select required value={unassignedClubId} onChange={(event) => setUnassignedClubId(event.target.value)}><option value="">Choose a club</option>{clubs.map((club) => <option key={club.id} value={club.id}>{club.name}</option>)}</select></label>
           <label>Playground<select required value={unassignedPlaygroundId} onChange={(event) => setUnassignedPlaygroundId(event.target.value)}><option value="">Choose a playground</option>{playgrounds.map((playground) => <option key={playground.id} value={playground.id}>{playground.name}</option>)}</select></label>
           <button type="submit" className="button-dark" disabled={busy || unassignedSlots.length === 0 || clubs.length === 0 || playgrounds.length === 0}><Plus size={16} /> Link session</button>
@@ -1186,6 +1308,36 @@ function Admin({
           <button type="submit" className="button-dark" disabled={busy || clubs.length === 0}><Plus size={16} /> Send invitation</button>
           {clubs.length === 0 && <p className="admin-hint">Add a football club before inviting members.</p>}
         </form>
+      </section>
+      <section className="admin-members">
+        <div className="section-heading">
+          <div><h2>Upcoming bookings</h2></div>
+          <span className="sessions-count">{adminBookings.length} {adminBookings.length === 1 ? 'booking' : 'bookings'}</span>
+        </div>
+        {adminBookingsError ? (
+          <div className="notice notice-error" role="alert">{adminBookingsError}</div>
+        ) : adminBookings.length > 0 ? (
+          <div className="members-list">
+            {adminBookings.map((booking) => (
+              <article className="member-row admin-booking-row" key={booking.booking_id}>
+                <div className="member-identity">
+                  <strong>{booking.member_name}</strong>
+                  <span>{slotLabel(booking)}</span>
+                  <small>{booking.duration_minutes} min · {booking.member_email}</small>
+                </div>
+                <BookingActions
+                  options={slots}
+                  busy={busyAdminBooking === booking.booking_id}
+                  confirmText={`Cancel ${booking.member_name}'s booking?`}
+                  onCancel={() => adminCancelBooking(booking)}
+                  onChange={(slotId) => adminChangeBooking(booking, slotId)}
+                />
+              </article>
+            ))}
+          </div>
+        ) : (
+          <EmptyState title="No upcoming bookings" detail="Bookings appear here as members reserve sessions." />
+        )}
       </section>
       <section className="admin-members">
         <div className="section-heading">
@@ -1220,6 +1372,15 @@ function Admin({
                     onClick={() => void setMemberAdmin(account, !isAccountAdmin)}
                   >
                     {busyAccountId === account.id ? 'Saving…' : isAccountAdmin ? 'Remove admin' : 'Make admin'}
+                  </button>
+                  <button
+                    type="button"
+                    className="member-action member-action-danger"
+                    disabled={isSelf || isAccountAdmin || busyAccountId === account.id}
+                    title={isSelf ? 'You cannot remove your own account.' : isAccountAdmin ? 'Remove admin access first.' : undefined}
+                    onClick={() => void removeMember(account)}
+                  >
+                    Remove
                   </button>
                 </article>
               )
@@ -1379,7 +1540,27 @@ function Support({
   )
 }
 
-function Bookings({ bookings, loading, onFindTraining }: { bookings: Booking[]; loading: boolean; onFindTraining: () => void }) {
+function Bookings({
+  bookings,
+  clubs,
+  slots,
+  loading,
+  busyBooking,
+  onCancel,
+  onChange,
+  onFindTraining,
+}: {
+  bookings: Booking[]
+  clubs: Club[]
+  slots: TrainingSlot[]
+  loading: boolean
+  busyBooking: string | null
+  onCancel: (bookingId: string) => Promise<boolean>
+  onChange: (bookingId: string, newSlotId: string) => Promise<boolean>
+  onFindTraining: () => void
+}) {
+  const bookedIds = new Set(bookings.map((booking) => booking.slot_id))
+  const openSlots = slots.filter((slot) => !bookedIds.has(slot.slot_id))
   return (
     <>
       <section className="welcome-row page-title-row">
@@ -1392,7 +1573,7 @@ function Bookings({ bookings, loading, onFindTraining }: { bookings: Booking[]; 
       <section className="section-block bookings-page-list">
         <div className="section-heading">
           <div><h2>Confirmed sessions</h2></div>
-          <button type="button" className="text-link" onClick={onFindTraining}>Find training <ArrowRight size={16} /></button>
+          <button type="button" className="text-link" onClick={onFindTraining}>Find training</button>
         </div>
         {loading ? <LoadingLine /> : bookings.length > 0 ? (
           <div className="booking-cards">
@@ -1405,11 +1586,16 @@ function Bookings({ bookings, loading, onFindTraining }: { bookings: Booking[]; 
                 </div>
                 <div className="booking-card-details">
                   <span className="confirmed-pill"><Check size={13} /> Confirmed</span>
-                  <h3>{booking.slot.session_name}</h3>
+                  <h3>{clubs.find((club) => club.id === booking.slot.club_id)?.name ?? 'Training'}</h3>
                   <p><Clock3 size={15} /> {formatTime(booking.slot.starts_at)} · {booking.slot.duration_minutes} min</p>
                   <p><MapPin size={15} /> {booking.slot.location}</p>
                 </div>
-                <div className="booking-card-sport"><Dumbbell size={19} /><span>TRAINING</span></div>
+                <BookingActions
+                  options={openSlots}
+                  busy={busyBooking === booking.id}
+                  onCancel={() => onCancel(booking.id)}
+                  onChange={(slotId) => onChange(booking.id, slotId)}
+                />
               </article>
             ))}
           </div>
@@ -1418,11 +1604,70 @@ function Bookings({ bookings, loading, onFindTraining }: { bookings: Booking[]; 
             <span className="no-bookings-icon"><CalendarDays size={25} /></span>
             <h3>Nothing booked yet</h3>
             <p>Take a look at the upcoming sessions and save your place.</p>
-            <button type="button" className="button-dark" onClick={onFindTraining}>Browse training <ArrowRight size={17} /></button>
+            <button type="button" className="button-dark" onClick={onFindTraining}>Browse training</button>
           </div>
         )}
       </section>
     </>
+  )
+}
+
+function BookingActions({
+  options,
+  busy,
+  confirmText = 'Cancel this booking?',
+  onCancel,
+  onChange,
+}: {
+  options: Pick<TrainingSlot, 'slot_id' | 'training_date' | 'starts_at' | 'club_name' | 'playground_name' | 'location'>[]
+  busy: boolean
+  confirmText?: string
+  onCancel: () => Promise<boolean>
+  onChange: (slotId: string) => Promise<boolean>
+}) {
+  const [changing, setChanging] = useState(false)
+  const [target, setTarget] = useState('')
+
+  if (changing) {
+    return (
+      <div className="booking-actions booking-actions-change">
+        <select value={target} onChange={(event) => setTarget(event.target.value)} aria-label="New session">
+          <option value="">Choose a new session</option>
+          {options.map((slot) => <option key={slot.slot_id} value={slot.slot_id}>{slotLabel(slot)}</option>)}
+        </select>
+        <button
+          type="button"
+          className="button-dark"
+          disabled={!target || busy}
+          onClick={() => void onChange(target).then((done) => { if (done) setChanging(false) })}
+        >
+          {busy ? 'Saving…' : 'Save'}
+        </button>
+        <button type="button" className="member-action" disabled={busy} onClick={() => setChanging(false)}>Keep current</button>
+      </div>
+    )
+  }
+
+  return (
+    <div className="booking-actions">
+      <button
+        type="button"
+        className="member-action"
+        disabled={busy || options.length === 0}
+        title={options.length === 0 ? 'No other sessions have space right now.' : undefined}
+        onClick={() => { setTarget(''); setChanging(true) }}
+      >
+        Change session
+      </button>
+      <button
+        type="button"
+        className="member-action member-action-danger"
+        disabled={busy}
+        onClick={() => { if (window.confirm(confirmText)) void onCancel() }}
+      >
+        {busy ? 'Working…' : 'Cancel booking'}
+      </button>
+    </div>
   )
 }
 
@@ -1446,8 +1691,7 @@ function SessionCard({
         <small>{new Intl.DateTimeFormat('en-GB', { month: 'short' }).format(new Date(`${slot.training_date}T12:00:00`)).toUpperCase()}</small>
       </div>
       <div className="session-details">
-        <span className="session-category">{slot.club_name ?? 'TRAINING SESSION'}</span>
-        <h3>{slot.session_name}</h3>
+        <h3>{slot.club_name ?? 'Training'}</h3>
         <div className="session-meta">
           <span><Clock3 size={14} /> {formatTime(slot.starts_at)} · {slot.duration_minutes} min</span>
           <span><MapPin size={14} /> {slot.playground_name ?? slot.location}</span>
@@ -1462,7 +1706,7 @@ function SessionCard({
         disabled={booked || busy}
         onClick={() => onBook(slot)}
       >
-        {busy ? <span className="button-spinner" /> : booked ? <><Check size={16} /> Booked</> : <>Book spot <ArrowRight size={16} /></>}
+        {busy ? <span className="button-spinner" /> : booked ? <><Check size={16} /> Booked</> : <>Book spot</>}
       </button>
     </article>
   )

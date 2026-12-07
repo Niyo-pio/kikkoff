@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { router } from 'expo-router'
-import { ArrowRight, ShieldCheck } from 'lucide-react-native'
+import { ShieldCheck } from 'lucide-react-native'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { Screen } from '../components/Screen'
 import { Brand } from '../components/Brand'
@@ -51,7 +51,6 @@ export default function SignInScreen() {
           >
             <Text style={styles.googleMark}>G</Text>
             <Text style={styles.googleText}>{busy ? 'Opening Google…' : 'Continue with Google'}</Text>
-            <ArrowRight color={colors.green} size={19} />
           </Pressable>
         ) : (
           <View style={styles.setupNotice}>

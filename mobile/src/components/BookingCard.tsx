@@ -15,7 +15,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
       </View>
       <View style={styles.details}>
         <View style={styles.confirmed}><Check size={14} color={colors.green} /><Text style={styles.confirmedText}>Confirmed</Text></View>
-        <Text style={styles.name}>{booking.slot.session_name}</Text>
+        <Text style={styles.name}>{booking.slot.location}</Text>
         <View style={styles.meta}><Clock3 size={15} color={colors.muted} /><Text style={styles.metaText}>{formatTime(booking.slot.starts_at)} · {booking.slot.duration_minutes} min</Text></View>
         <View style={styles.meta}><MapPin size={15} color={colors.muted} /><Text style={styles.metaText}>{booking.slot.location}</Text></View>
       </View>
