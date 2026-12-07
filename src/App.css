@@ -14,7 +14,7 @@
   width: 252px;
   flex-direction: column;
   padding: 28px 18px 17px;
-  background: #fffefa;
+  background: #ffffff;
   border-right: 1px solid var(--line);
 }
 
@@ -77,9 +77,8 @@
 
 .brand-word {
   font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -1.15px;
+  font-size: 22px;
+  font-weight: 700;
 }
 
 .member-copy {
@@ -94,15 +93,15 @@
   overflow: hidden;
   max-width: 142px;
   color: var(--ink);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .member-copy small {
-  color: #70786e;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 13px;
 }
 
 .side-nav {
@@ -120,11 +119,12 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #777e77;
+  color: #5f685d;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 16px;
   text-align: left;
   transition: background .16s ease, color .16s ease;
+  font-weight: 500;
 }
 
 .nav-link:hover {
@@ -136,7 +136,7 @@
 .nav-link-active:hover {
   background: #edf2e8;
   color: var(--green);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .nav-count {
@@ -148,6 +148,7 @@
   border-radius: 50%;
   background: #dce8cf;
   font-size: 12px;
+  font-weight: 600;
 }
 
 .member-profile {
@@ -168,8 +169,8 @@
   border-radius: 50%;
   background: #f2e8d2;
   color: #715c35;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -221,12 +222,12 @@
   justify-content: space-between;
   padding: 0 clamp(28px, 5vw, 72px);
   border-bottom: 1px solid var(--line);
-  background: rgba(255, 254, 250, .55);
+  background: rgba(255, 255, 255, .55);
 }
 
 .breadcrumb {
-  color: #687166;
-  font-size: 13px;
+  color: #5f685d;
+  font-size: 14px;
 }
 
 .breadcrumb span {
@@ -239,8 +240,8 @@
 }
 
 .today-label {
-  color: #687166;
-  font-size: 13px;
+  color: #5f685d;
+  font-size: 14px;
 }
 
 .page-wrap {
@@ -261,17 +262,17 @@
 .welcome-row h1,
 .signin-copy h1 {
   margin: 0;
-  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: clamp(26px, 3vw, 35px);
-  font-weight: 400;
-  letter-spacing: -.7px;
+  font-family: 'Barlow Semi Condensed', 'Inter Variable', system-ui, sans-serif;
+  font-size: clamp(28px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0;
   line-height: 1.2;
 }
 
 .welcome-subtitle {
   margin-top: 8px;
-  color: #687166;
-  font-size: 14px;
+  color: #5f685d;
+  font-size: 16px;
 }
 
 .week-chip {
@@ -280,9 +281,9 @@
   padding: 0 10px;
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: #fffefa;
-  color: #616d61;
-  font-size: 12px;
+  background: #ffffff;
+  color: #5f685d;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -299,8 +300,8 @@
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: #fffefa;
-  color: #616d61;
+  background: #ffffff;
+  color: #5f685d;
   cursor: pointer;
 }
 
@@ -311,7 +312,7 @@
 }
 
 .week-chip svg:last-child {
-  color: #a1a79d;
+  color: #5f685d;
 }
 
 .hero-grid {
@@ -392,17 +393,17 @@
 .pitch-card h2 {
   max-width: 360px;
   margin: 17px 0 7px;
-  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: clamp(22px, 2.5vw, 29px);
+  font-family: 'Barlow Semi Condensed', 'Inter Variable', system-ui, sans-serif;
+  font-size: clamp(24px, 2.5vw, 30px);
   font-weight: 700;
-  letter-spacing: -.4px;
+  letter-spacing: 0;
   line-height: 1.14;
 }
 
 .pitch-card-content > p {
   max-width: 320px;
   color: rgba(255, 255, 255, .7);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -415,8 +416,8 @@
 
 .featured-date {
   color: var(--lime);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .featured-divider {
@@ -430,13 +431,13 @@
 }
 
 .featured-session strong {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .featured-session small {
   color: rgba(255, 255, 255, .85);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .button-lime,
@@ -451,8 +452,8 @@
   background: var(--lime);
   color: var(--green-dark);
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   transition: background .15s ease, transform .15s ease;
 }
 
@@ -470,9 +471,9 @@
   gap: 14px;
   text-align: center;
   padding: 19px 19px 14px;
-  border: 1px solid #e8e7dd;
+  border: 1px solid #e2e6df;
   border-radius: 13px;
-  background: #f0efdf;
+  background: #edf3e8;
 }
 
 .season-number {
@@ -481,17 +482,17 @@
   gap: 11px;
   margin: 0;
   color: var(--green);
-  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 47px;
+  font-family: 'Barlow Semi Condensed', 'Inter Variable', system-ui, sans-serif;
+  font-size: 52px;
   font-weight: 700;
-  letter-spacing: -3px;
+  letter-spacing: 0;
   line-height: 1;
 }
 
 .season-number > span {
-  color: #626b5f;
+  color: #5f685d;
   font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.45;
@@ -512,9 +513,8 @@
 .section-heading h2 {
   margin: 0;
   font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -.5px;
+  font-size: 22px;
+  font-weight: 600;
 }
 
 .text-link {
@@ -524,8 +524,8 @@
   background: transparent;
   color: var(--green);
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -542,7 +542,7 @@
   min-height: 91px;
   gap: 14px;
   padding: 11px 13px;
-  border: 1px solid #e8e9e2;
+  border: 1px solid #e2e6df;
   border-radius: 10px;
   background: var(--paper);
   transition: border-color .15s ease, transform .15s ease;
@@ -562,21 +562,22 @@
   align-items: center;
   justify-content: center;
   gap: 1px;
-  border-right: 1px solid #e8e9e2;
+  border-right: 1px solid #e2e6df;
   color: var(--green);
 }
 
 .session-date-tile > span,
 .session-date-tile > small {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: .2px;
 }
 
 .session-date-tile > strong {
-  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 21px;
+  font-family: 'Barlow Semi Condensed', 'Inter Variable', system-ui, sans-serif;
+  font-size: 24px;
   line-height: 1.1;
+  font-weight: 700;
 }
 
 .session-details {
@@ -587,9 +588,9 @@
 .session-category {
   display: flex;
   align-items: center;
-  color: #687166;
-  font-size: 11px;
-  font-weight: 700;
+  color: #5f685d;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: .3px;
   text-transform: uppercase;
 }
@@ -599,8 +600,8 @@
   margin: 3px 0 5px;
   color: var(--ink);
   font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -608,8 +609,8 @@
 .session-meta {
   flex-wrap: wrap;
   gap: 5px 14px;
-  color: #626b61;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
 }
 
 .session-meta > span {
@@ -628,19 +629,19 @@
   flex-direction: column;
   align-items: center;
   gap: 0;
-  color: #626b61;
+  color: #5f685d;
 }
 
 .session-capacity strong {
   color: #536c4d;
-  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 17px;
+  font-family: 'Barlow Semi Condensed', 'Inter Variable', system-ui, sans-serif;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .session-capacity span {
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -655,8 +656,8 @@
   background: #f7f8f2;
   color: var(--green);
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   white-space: nowrap;
   transition: background .15s ease, border-color .15s ease;
 }
@@ -702,7 +703,7 @@
   min-height: 72px;
   gap: 14px;
   padding: 10px 13px;
-  border: 1px solid #e8e9e2;
+  border: 1px solid #e2e6df;
   border-radius: 10px;
   background: var(--paper);
 }
@@ -716,19 +717,20 @@
   align-items: center;
   justify-content: center;
   border-radius: 7px;
-  background: #f3eedc;
+  background: #eef2ea;
   color: #7b693d;
 }
 
 .booking-calendar strong {
-  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 19px;
+  font-family: 'Barlow Semi Condensed', 'Inter Variable', system-ui, sans-serif;
+  font-size: 22px;
   line-height: 1.05;
+  font-weight: 700;
 }
 
 .booking-calendar small {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .2px;
 }
 
@@ -743,14 +745,15 @@
 .booking-strip-copy strong {
   color: var(--ink);
   font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 13px;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .booking-strip-copy small {
   overflow: hidden;
   max-width: 100%;
-  color: #626b61;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -763,7 +766,7 @@
   background: #eaf1e4;
   color: #55724d;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -793,7 +796,7 @@
   padding: 16px;
   border: 1px dashed #dfe2d7;
   border-radius: 10px;
-  background: rgba(255, 254, 250, .6);
+  background: rgba(255, 255, 255, .6);
 }
 
 .empty-booking-icon,
@@ -817,14 +820,15 @@
 .empty-booking strong,
 .empty-state strong {
   color: #485849;
-  font-size: 12px;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .empty-booking small,
 .empty-state p {
   margin: 0;
-  color: #626b61;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -835,8 +839,8 @@
   gap: 6px 14px;
   padding: 0 clamp(28px, 5vw, 72px);
   border-top: 1px solid var(--line);
-  color: #687166;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
 }
 
 .legal-links {
@@ -844,11 +848,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .legal-links a {
-  color: #747b70;
+  color: #5f685d;
   text-decoration: none;
 }
 
@@ -888,7 +892,7 @@
   padding: 12px 14px;
   border: 1px solid;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -943,8 +947,8 @@
   background: var(--green-dark);
   color: #f6f9ef;
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -962,8 +966,8 @@
 }
 
 .sessions-count {
-  color: #626b61;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
 }
 
 .schedule-filters {
@@ -977,9 +981,9 @@
 .admin-form label {
   display: grid;
   gap: 6px;
-  color: #626b61;
-  font-size: 12px;
-  font-weight: 600;
+  color: #5f685d;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .schedule-filters select,
@@ -991,10 +995,10 @@
   padding: 0 10px;
   border: 1px solid #dfe2d7;
   border-radius: 7px;
-  background: #fffefa;
+  background: #ffffff;
   color: var(--ink);
   font: inherit;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .schedule-filters select:focus,
@@ -1016,7 +1020,7 @@
   align-content: start;
   gap: 14px;
   padding: 20px;
-  border: 1px solid #e8e9e2;
+  border: 1px solid #e2e6df;
   border-radius: 12px;
   background: var(--paper);
 }
@@ -1024,8 +1028,8 @@
 .admin-form h2 {
   margin: 0;
   font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 16px;
-  letter-spacing: -.3px;
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .admin-form-icon {
@@ -1056,8 +1060,8 @@
 
 .admin-hint {
   margin: -5px 0 0;
-  color: #747b70;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
 }
 
 .support-grid {
@@ -1069,8 +1073,8 @@
 
 .support-description {
   margin: -5px 0 0;
-  color: #687166;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -1096,7 +1100,7 @@
   align-items: center;
   gap: 14px;
   padding: 14px 15px;
-  border: 1px solid #e8e9e2;
+  border: 1px solid #e2e6df;
   border-radius: 10px;
   background: var(--paper);
 }
@@ -1113,20 +1117,20 @@
   align-items: center;
   gap: 8px;
   color: var(--ink);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .member-identity > span {
-  color: #626b61;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 
 .member-identity small {
   color: #818a7e;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .member-you {
@@ -1134,8 +1138,8 @@
   border-radius: 4px;
   background: #e9efe3;
   color: #31523d;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: .3px;
   text-transform: uppercase;
 }
@@ -1144,9 +1148,9 @@
   padding: 4px 9px;
   border: 1px solid #e1e4da;
   border-radius: 999px;
-  color: #626b61;
-  font-size: 11px;
-  font-weight: 700;
+  color: #5f685d;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -1161,11 +1165,11 @@
   padding: 0 10px;
   border: 1px solid #d8ddd1;
   border-radius: 6px;
-  background: #fffefa;
+  background: #ffffff;
   color: #31523d;
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -1201,7 +1205,7 @@
   display: grid;
   gap: 10px;
   padding: 15px;
-  border: 1px solid #e8e9e2;
+  border: 1px solid #e2e6df;
   border-radius: 10px;
   background: var(--paper);
 }
@@ -1216,8 +1220,8 @@
 
 .admin-message-heading time {
   margin-left: auto;
-  color: #747b70;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 13px;
 }
 
 .feedback-type,
@@ -1229,8 +1233,8 @@
   border-radius: 99px;
   background: #eef1e6;
   color: #596a51;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   text-transform: capitalize;
 }
 
@@ -1242,7 +1246,7 @@
 .admin-message > p {
   margin: 0;
   color: #4c594f;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -1250,8 +1254,8 @@
 
 .admin-message-footer {
   justify-content: space-between;
-  color: #687166;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
 }
 
 .admin-message-footer a {
@@ -1271,8 +1275,8 @@
   background: #f7f8f2;
   color: var(--green);
   cursor: pointer;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .admin-message-actions button:disabled {
@@ -1285,21 +1289,21 @@
   margin: 25px 0 0;
   padding: 14px 16px;
   border-left: 3px solid #9db768;
-  background: rgba(255, 254, 250, .55);
+  background: rgba(255, 255, 255, .55);
 }
 
 .signin-testimonial p {
   margin: 7px 0;
   color: #4c594f;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
 .signin-testimonial cite {
-  color: #687166;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .testimonial-stars {
@@ -1309,7 +1313,7 @@
 
 .testimonial-error {
   color: #9b4e36;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .training-page-list,
@@ -1325,8 +1329,8 @@
   margin: 0 0 10px;
   color: #667167;
   font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .help-note {
@@ -1335,8 +1339,8 @@
   padding: 13px;
   border-radius: 8px;
   background: #efefe5;
-  color: #626b61;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -1352,9 +1356,9 @@
   place-items: center;
   border: 1px solid #aeb8a1;
   border-radius: 50%;
-  color: #74856a;
+  color: #5f685d;
   font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
 }
 
@@ -1369,7 +1373,7 @@
   align-items: center;
   gap: 19px;
   padding: 16px;
-  border: 1px solid #e8e9e2;
+  border: 1px solid #e2e6df;
   border-radius: 10px;
   background: var(--paper);
 }
@@ -1384,21 +1388,22 @@
   justify-content: center;
   gap: 1px;
   border-radius: 8px;
-  background: #f3eedc;
+  background: #eef2ea;
   color: #7b693d;
 }
 
 .booking-card-date span,
 .booking-card-date small {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .2px;
 }
 
 .booking-card-date strong {
-  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 30px;
+  font-family: 'Barlow Semi Condensed', 'Inter Variable', system-ui, sans-serif;
+  font-size: 32px;
   line-height: 1.05;
+  font-weight: 700;
 }
 
 .booking-card-details {
@@ -1415,8 +1420,8 @@
 .booking-card-details h3 {
   margin: 0 0 8px;
   font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 14px;
-  letter-spacing: -.3px;
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .booking-card-details p {
@@ -1424,8 +1429,8 @@
   align-items: center;
   gap: 6px;
   margin-top: 4px;
-  color: #626b61;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
 }
 
 .booking-card-details p svg {
@@ -1441,7 +1446,7 @@
 
 .booking-card-sport span {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .3px;
 }
 
@@ -1453,7 +1458,7 @@
   justify-content: center;
   border: 1px dashed #dfe2d7;
   border-radius: 12px;
-  background: rgba(255, 254, 250, .6);
+  background: rgba(255, 255, 255, .6);
   text-align: center;
 }
 
@@ -1470,12 +1475,13 @@
 .no-bookings h3 {
   margin: 14px 0 5px;
   font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .no-bookings p {
-  color: #626b61;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 15px;
 }
 
 .button-dark {
@@ -1495,7 +1501,7 @@
   justify-content: center;
   gap: 10px;
   color: #848b80;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .loader {
@@ -1545,7 +1551,7 @@
 }
 
 .signin-copy {
-  width: min(100%, 410px);
+  width: min(100%, 460px);
   margin: auto 0;
   padding: 45px 0;
   transform: translateY(-12px);
@@ -1553,26 +1559,27 @@
 
 .signin-copy h1 {
   font-size: clamp(45px, 5.1vw, 66px);
-  letter-spacing: -1.2px;
+  letter-spacing: 0;
   line-height: 1.08;
+  font-family: 'Barlow Semi Condensed', 'Inter Variable', system-ui, sans-serif;
 }
 
 .signin-copy h1 em {
   color: #a45b3e;
-  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 600;
 }
 
 .signin-copy > p {
-  max-width: 335px;
+  max-width: 420px;
   margin-top: 19px;
-  color: #767e74;
-  font-size: 14px;
-  line-height: 1.7;
+  color: #5f685d;
+  font-size: 17px;
+  line-height: 1.6;
 }
 
 .google-button {
-  width: min(100%, 310px);
+  width: min(100%, 340px);
   min-height: 48px;
   justify-content: flex-start;
   gap: 12px;
@@ -1580,10 +1587,10 @@
   padding: 0 14px;
   border: 1px solid #e1e3dc;
   border-radius: 5px;
-  background: #fffefa;
+  background: #ffffff;
   color: #37463c;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
@@ -1610,8 +1617,8 @@
 .privacy-note {
   gap: 6px;
   margin-top: 14px;
-  color: #687166;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
 }
 
 .privacy-note svg {
@@ -1628,18 +1635,18 @@
   padding: 14px 15px;
   border: 1px solid #e4e6d9;
   border-radius: 8px;
-  background: #fbfbf5;
+  background: #f9faf7;
 }
 
 .setup-notice strong {
   color: #4b5c45;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .setup-notice p {
   margin-top: 7px;
-  color: #626b61;
-  font-size: 12px;
+  color: #5f685d;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -1649,7 +1656,7 @@
   background: #f0f0e5;
   color: #52614a;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .signin-art {
@@ -1810,7 +1817,7 @@
 
   .signin-copy h1 {
     font-size: clamp(38px, 5vw, 54px);
-    letter-spacing: -.8px;
+    letter-spacing: 0;
   }
 }
 
@@ -1874,7 +1881,7 @@
     justify-content: space-around;
     padding: 5px 10px calc(5px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--line);
-    background: rgba(255, 254, 250, .96);
+    background: rgba(255, 255, 255, .96);
     box-shadow: 0 -8px 24px rgba(38, 51, 40, .05);
     backdrop-filter: blur(14px);
   }
@@ -1890,14 +1897,14 @@
     border: 0;
     border-radius: 11px;
     background: transparent;
-    color: #93998f;
+    color: #5f685d;
     cursor: pointer;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .mobile-tabs .mobile-tab-active {
     color: var(--green);
-    font-weight: 700;
+    font-weight: 600;
     background: #edf2e8;
   }
 
@@ -1944,7 +1951,7 @@
     height: calc(59px + env(safe-area-inset-top, 0px));
     flex-basis: calc(59px + env(safe-area-inset-top, 0px));
     padding: env(safe-area-inset-top, 0px) 16px 0;
-    background: rgba(255, 254, 250, .94);
+    background: rgba(255, 255, 255, .94);
     backdrop-filter: blur(14px);
   }
 
@@ -1957,7 +1964,7 @@
   .breadcrumb {
     min-width: 0;
     overflow: hidden;
-    font-size: 12px;
+    font-size: 14px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -1974,14 +1981,14 @@
   }
 
   .welcome-row h1 {
-    font-size: clamp(27px, 7.5vw, 32px);
+    font-size: clamp(26px, 7.5vw, 30px);
     line-height: 1.12;
   }
 
   .welcome-subtitle {
     max-width: 34ch;
     margin-top: 7px;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
   }
 
@@ -1990,7 +1997,7 @@
     gap: 7px;
     padding: 0 11px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 14px;
     white-space: nowrap;
   }
 
@@ -2031,12 +2038,12 @@
   }
 
   .member-card {
-    min-height: 178px;
+    min-height: 0;
     border-radius: 16px;
   }
 
   .season-number {
-    margin: 20px 0 14px;
+    margin: 0;
   }
 
   .section-block,
@@ -2051,7 +2058,7 @@
   }
 
   .section-heading h2 {
-    font-size: 17px;
+    font-size: 20px;
     line-height: 1.25;
   }
 
@@ -2102,12 +2109,12 @@
 
   .session-details h3 {
     margin-top: 4px;
-    font-size: 14px;
+    font-size: 17px;
   }
 
   .session-meta {
     gap: 5px 8px;
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .session-capacity {
@@ -2121,7 +2128,7 @@
     gap: 7px;
     padding: 0 12px;
     border-radius: 9px;
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .book-button svg {
@@ -2158,7 +2165,7 @@
     gap: 4px;
     padding-top: 9px;
     padding-bottom: 8px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .booking-card {
@@ -2179,12 +2186,12 @@
 
   .booking-card-details h3 {
     margin-bottom: 7px;
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .booking-card-details p {
     align-items: flex-start;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.4;
   }
 
@@ -2212,7 +2219,7 @@
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--paper);
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .date-group {
@@ -2221,7 +2228,7 @@
 
   .date-group > h3 {
     margin-bottom: 11px;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .mobile-tabs {
@@ -2233,7 +2240,7 @@
     min-width: 0;
     flex: 1;
     gap: 3px;
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
@@ -2249,11 +2256,11 @@
   }
 
   .welcome-row h1 {
-    font-size: clamp(25px, 7.8vw, 28px);
+    font-size: clamp(26px, 7.5vw, 30px);
   }
 
   .week-chip {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .admin-message-footer,
@@ -2270,7 +2277,7 @@
   }
 
   .session-details h3 {
-    font-size: 13px;
+    font-size: 17px;
   }
 
   .book-button {
@@ -2300,7 +2307,7 @@
   border-radius: 7px;
   background: var(--green);
   color: #fff;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
