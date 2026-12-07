@@ -152,6 +152,7 @@
 
 .member-profile {
   gap: 10px;
+  margin-top: auto;
   padding: 15px 4px 0;
   border-top: 1px solid var(--line);
 }
