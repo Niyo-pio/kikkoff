@@ -174,6 +174,21 @@ export type Database = {
           created_at: string
         }[]
       }
+      list_club_accounts: {
+        Args: Record<string, never>
+        Returns: {
+          id: string
+          email: string
+          display_name: string
+          role: string
+          created_at: string
+          last_sign_in_at: string | null
+        }[]
+      }
+      set_club_member_admin: {
+        Args: { target_id: string; make_admin: boolean }
+        Returns: boolean
+      }
     }
     Enums: Record<string, never>
     CompositeTypes: Record<string, never>

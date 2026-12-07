@@ -1,5 +1,5 @@
 import { Tabs, Redirect } from 'expo-router'
-import { CalendarDays, Check, Dumbbell } from 'lucide-react-native'
+import { CalendarDays, Check, Dumbbell, UsersRound } from 'lucide-react-native'
 import { ActivityIndicator, StyleSheet, View } from 'react-native'
 import { MemberProvider } from '../../providers/MemberProvider'
 import { useAuth } from '../../providers/AuthProvider'
@@ -7,6 +7,7 @@ import { colors } from '../../theme'
 
 function MemberTabs() {
   const { user, loading } = useAuth()
+  const isAdmin = user?.app_metadata?.role === 'admin'
   if (loading) {
     return <View style={styles.loading}><ActivityIndicator color={colors.green} /></View>
   }
@@ -32,6 +33,12 @@ function MemberTabs() {
         <Tabs.Screen
           name="bookings"
           options={{ title: 'Bookings', tabBarIcon: ({ color, size }) => <Check color={color} size={size} /> }}
+        />
+        <Tabs.Screen
+          name="admin"
+          options={isAdmin
+            ? { title: 'Admin', tabBarIcon: ({ color, size }) => <UsersRound color={color} size={size} /> }
+            : { href: null }}
         />
       </Tabs>
     </MemberProvider>
