@@ -553,32 +553,8 @@
   transform: translateY(-1px);
 }
 
-.session-date-tile {
-  display: flex;
-  width: 47px;
-  height: 61px;
-  flex: 0 0 47px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  border-right: 1px solid #e2e6df;
-  color: var(--green);
-}
 
-.session-date-tile > span,
-.session-date-tile > small {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .2px;
-}
 
-.session-date-tile > strong {
-  font-family: 'Barlow Semi Condensed', 'Inter Variable', system-ui, sans-serif;
-  font-size: 24px;
-  line-height: 1.1;
-  font-weight: 700;
-}
 
 .session-details {
   min-width: 0;
@@ -708,31 +684,8 @@
   background: var(--paper);
 }
 
-.booking-calendar {
-  display: flex;
-  width: 44px;
-  height: 48px;
-  flex: 0 0 44px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 7px;
-  background: #eef2ea;
-  color: #7b693d;
-}
 
-.booking-calendar strong {
-  font-family: 'Barlow Semi Condensed', 'Inter Variable', system-ui, sans-serif;
-  font-size: 22px;
-  line-height: 1.05;
-  font-weight: 700;
-}
 
-.booking-calendar small {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .2px;
-}
 
 .booking-strip-copy {
   min-width: 0;
@@ -1378,33 +1331,8 @@
   background: var(--paper);
 }
 
-.booking-card-date {
-  display: flex;
-  width: 62px;
-  height: 78px;
-  flex: 0 0 62px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  border-radius: 8px;
-  background: #eef2ea;
-  color: #7b693d;
-}
 
-.booking-card-date span,
-.booking-card-date small {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .2px;
-}
 
-.booking-card-date strong {
-  font-family: 'Barlow Semi Condensed', 'Inter Variable', system-ui, sans-serif;
-  font-size: 32px;
-  line-height: 1.05;
-  font-weight: 700;
-}
 
 .booking-card-details {
   flex: 1;
@@ -2077,23 +2005,15 @@
   .session-card {
     display: grid;
     min-height: 0;
-    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 9px 12px;
-    padding: 12px;
+    padding: 14px;
     border-radius: 13px;
   }
 
-  .session-date-tile {
-    width: 42px;
-    height: 62px;
-    flex-basis: 42px;
-    grid-row: 1;
-    border-radius: 9px;
-  }
-
   .session-details {
-    grid-column: 2;
+    grid-column: 1;
   }
 
   .session-details h3 {
@@ -2107,7 +2027,9 @@
   }
 
   .session-capacity {
-    display: none;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
   }
 
   .book-button {
@@ -2163,11 +2085,6 @@
     border-radius: 13px;
   }
 
-  .booking-card-date {
-    width: 53px;
-    height: 71px;
-    flex-basis: 53px;
-  }
 
 
   .booking-card-details h3 {
@@ -2355,4 +2272,25 @@
     flex: 1;
     min-height: 40px;
   }
+}
+
+/* One-line date ("Tue 8 Dec") at the top of session and booking cards. */
+.card-date {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card-date-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.card-date-row .card-date {
+  margin-bottom: 0;
 }

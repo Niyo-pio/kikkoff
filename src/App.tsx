@@ -58,6 +58,21 @@ const navigation: { id: Screen; label: string; icon: typeof CalendarDays }[] = [
   { id: 'admin', label: 'Manage club', icon: UsersRound },
 ]
 
+// Each screen has its own address so links, refresh and the back button work.
+const screenPaths: Record<Screen, string> = {
+  overview: '/',
+  training: '/training',
+  bookings: '/bookings',
+  support: '/contact',
+  admin: '/admin',
+}
+
+function screenFromPath(pathname: string): Screen {
+  const path = pathname.replace(/\/+$/, '') || '/'
+  const match = (Object.keys(screenPaths) as Screen[]).find((key) => screenPaths[key] === path)
+  return match ?? 'overview'
+}
+
 function firstName(user: User) {
   const name = user.user_metadata.full_name ?? user.user_metadata.name ?? ''
   return name.trim().split(/\s+/)[0] || user.email?.split('@')[0] || 'there'
@@ -155,7 +170,14 @@ async function fetchMemberData(memberId: string) {
 function App() {
   const [user, setUser] = useState<User | null>(null)
   const [authLoading, setAuthLoading] = useState(() => Boolean(supabase))
-  const [screen, setScreen] = useState<Screen>('overview')
+  const [screen, setScreenState] = useState<Screen>(() => screenFromPath(window.location.pathname))
+  const setScreen = useCallback((next: Screen) => {
+    setScreenState(next)
+    if (window.location.pathname !== screenPaths[next]) {
+      window.history.pushState(null, '', screenPaths[next])
+      window.scrollTo(0, 0)
+    }
+  }, [])
   const [slots, setSlots] = useState<TrainingSlot[]>([])
   const [bookings, setBookings] = useState<Booking[]>([])
   const [clubs, setClubs] = useState<Club[]>([])
@@ -271,6 +293,28 @@ function App() {
       active = false
     }
   }, [user, isAdmin])
+
+  useEffect(() => {
+    function onPopState() {
+      setScreenState(screenFromPath(window.location.pathname))
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  // Unknown addresses and the admin page for non-admins fall back to the overview.
+  useEffect(() => {
+    if (!user || authLoading) return
+    const allowed = screen !== 'admin' || isAdmin
+    const target = allowed ? screenPaths[screen] : '/'
+    if (!allowed) setScreenState('overview')
+    if (window.location.pathname !== target) window.history.replaceState(null, '', target)
+  }, [user, authLoading, screen, isAdmin])
+
+  useEffect(() => {
+    const label = navigation.find((item) => item.id === screen)?.label
+    document.title = user && label && screen !== 'overview' ? `${label} · Kickoffs` : 'Kickoffs'
+  }, [screen, user])
 
   const refreshMemberData = useCallback(async () => {
     if (!user) return
@@ -471,7 +515,7 @@ function App() {
     <div className="app-shell">
       <aside className={`sidebar ${mobileMenuOpen ? 'sidebar-open' : ''}`}>
         <div className="sidebar-top">
-          <a className="brand" href="#overview" onClick={() => setScreen('overview')}>
+          <a className="brand" href="/" onClick={(event) => { event.preventDefault(); setScreen('overview') }}>
             <span className="brand-word">kickoffs</span>
           </a>
           <button
@@ -854,7 +898,6 @@ function Overview({
         </div>
         {loading ? <LoadingLine /> : bookings[0] ? (
           <div className="booking-strip">
-            <span className="booking-calendar"><strong>{new Date(`${bookings[0].slot.training_date}T12:00:00`).getDate()}</strong><small>{new Intl.DateTimeFormat('en-GB', { month: 'short' }).format(new Date(`${bookings[0].slot.training_date}T12:00:00`)).toUpperCase()}</small></span>
             <span className="booking-strip-copy"><strong>{bookings[0].slot.location}</strong><small>{formatDate(bookings[0].slot.training_date)} · {formatTime(bookings[0].slot.starts_at)} · {bookings[0].slot.duration_minutes} min</small></span>
             <span className="confirmed-pill"><Check size={14} /> Confirmed</span>
             <button type="button" className="arrow-circle" onClick={onViewBookings} aria-label="View all bookings"></button>
@@ -1579,13 +1622,11 @@ function Bookings({
           <div className="booking-cards">
             {bookings.map((booking) => (
               <article className="booking-card" key={booking.id}>
-                <div className="booking-card-date">
-                  <span>{new Intl.DateTimeFormat('en-GB', { weekday: 'short' }).format(new Date(`${booking.slot.training_date}T12:00:00`)).toUpperCase()}</span>
-                  <strong>{new Date(`${booking.slot.training_date}T12:00:00`).getDate()}</strong>
-                  <small>{new Intl.DateTimeFormat('en-GB', { month: 'short' }).format(new Date(`${booking.slot.training_date}T12:00:00`)).toUpperCase()}</small>
-                </div>
                 <div className="booking-card-details">
-                  <span className="confirmed-pill"><Check size={13} /> Confirmed</span>
+                  <div className="card-date-row">
+                    <span className="card-date">{formatDate(booking.slot.training_date)}</span>
+                    <span className="confirmed-pill"><Check size={13} /> Confirmed</span>
+                  </div>
                   <h3>{clubs.find((club) => club.id === booking.slot.club_id)?.name ?? 'Training'}</h3>
                   <p><Clock3 size={15} /> {formatTime(booking.slot.starts_at)} · {booking.slot.duration_minutes} min</p>
                   <p><MapPin size={15} /> {booking.slot.location}</p>
@@ -1685,12 +1726,8 @@ function SessionCard({
   const count = typeof slot.spots_left === 'number' ? slot.spots_left : null
   return (
     <article className="session-card">
-      <div className="session-date-tile">
-        <span>{new Intl.DateTimeFormat('en-GB', { weekday: 'short' }).format(new Date(`${slot.training_date}T12:00:00`)).toUpperCase()}</span>
-        <strong>{new Date(`${slot.training_date}T12:00:00`).getDate()}</strong>
-        <small>{new Intl.DateTimeFormat('en-GB', { month: 'short' }).format(new Date(`${slot.training_date}T12:00:00`)).toUpperCase()}</small>
-      </div>
       <div className="session-details">
+        <span className="card-date">{formatDate(slot.training_date)}</span>
         <h3>{slot.club_name ?? 'Training'}</h3>
         <div className="session-meta">
           <span><Clock3 size={14} /> {formatTime(slot.starts_at)} · {slot.duration_minutes} min</span>
