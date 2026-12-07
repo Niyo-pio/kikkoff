@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import {
   ArrowRight,
   Building2,
@@ -234,7 +234,8 @@ function App() {
     let active = true
     void supabase.rpc('club_admin_exists').then(({ data, error }) => {
       if (!active || error) return
-      setAdminAvailable(Boolean(data))
+      // club_admin_exists() is true once anyone holds the role; the claim is only offered before that.
+      setAdminAvailable(data === false)
     })
     return () => {
       active = false
@@ -655,6 +656,7 @@ function Overview({
   now: Date
 }) {
   const [weekOffset, setWeekOffset] = useState(0)
+  const datePicker = useRef<HTMLInputElement>(null)
   const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate())
   weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7) + weekOffset * 7)
   const weekEnd = new Date(weekStart)
@@ -668,6 +670,24 @@ function Overview({
     ? 'This week'
     : `${formatDate(dateKey(weekStart), { day: 'numeric', month: 'short' })} – ${formatDate(dateKey(lastDay), { day: 'numeric', month: 'short' })}`
 
+  function jumpToWeek(value: string) {
+    if (!value) return
+    const picked = new Date(`${value}T12:00:00`)
+    const thisMonday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7), 12)
+    const pickedMonday = new Date(picked.getFullYear(), picked.getMonth(), picked.getDate() - ((picked.getDay() + 6) % 7), 12)
+    setWeekOffset(Math.round((pickedMonday.getTime() - thisMonday.getTime()) / (7 * 24 * 60 * 60 * 1000)))
+  }
+
+  function openDatePicker() {
+    const input = datePicker.current
+    if (!input) return
+    try {
+      input.showPicker()
+    } catch {
+      input.focus()
+    }
+  }
+
   return (
     <>
       <section className="welcome-row">
@@ -678,12 +698,26 @@ function Overview({
           <button type="button" className="week-step" onClick={() => setWeekOffset((offset) => offset - 1)} aria-label="Previous week">
             <ChevronLeft size={16} />
           </button>
-          <button type="button" className="week-chip" onClick={() => setWeekOffset(0)} aria-label="Return to this week">
-            <CalendarDays size={16} /><span>{weekLabel}</span>
-          </button>
+          <div className="week-picker">
+            <button type="button" className="week-chip" onClick={openDatePicker} aria-label={`${weekLabel}. Choose a date to jump to its week`}>
+              <CalendarDays size={16} /><span>{weekLabel}</span>
+            </button>
+            <input
+              ref={datePicker}
+              type="date"
+              className="week-date-input"
+              tabIndex={-1}
+              aria-hidden="true"
+              value={dateKey(weekStart)}
+              onChange={(event) => jumpToWeek(event.target.value)}
+            />
+          </div>
           <button type="button" className="week-step" onClick={() => setWeekOffset((offset) => offset + 1)} aria-label="Next week">
             <ChevronRight size={16} />
           </button>
+          {weekOffset !== 0 && (
+            <button type="button" className="week-today" onClick={() => setWeekOffset(0)}>Today</button>
+          )}
         </div>
       </section>
 
