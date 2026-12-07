@@ -23,7 +23,7 @@ import type { Notice } from '../../providers/MemberProvider'
 
 type Club = { id: string; name: string }
 type Playground = { id: string; name: string; address: string }
-type UnassignedSlot = { id: string; session_name: string; training_date: string; starts_at: string }
+type UnassignedSlot = { id: string; location: string; training_date: string; starts_at: string }
 type ClubAccount = { id: string; email: string; display_name: string; role: string; created_at: string; last_sign_in_at: string | null }
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/
@@ -46,7 +46,7 @@ async function fetchAdminData(today: string): Promise<AdminData> {
     supabase.from('playgrounds').select('id, name, address').order('name'),
     supabase
       .from('training_slots')
-      .select('id, session_name, training_date, starts_at')
+      .select('id, location, training_date, starts_at')
       .is('club_id', null)
       .gte('training_date', today)
       .order('training_date')
@@ -90,7 +90,6 @@ export default function AdminScreen() {
   const [clubName, setClubName] = useState('')
   const [playgroundName, setPlaygroundName] = useState('')
   const [playgroundAddress, setPlaygroundAddress] = useState('')
-  const [sessionName, setSessionName] = useState('')
   const [sessionDate, setSessionDate] = useState(today)
   const [sessionTime, setSessionTime] = useState('17:30')
   const [sessionDuration, setSessionDuration] = useState('90')
@@ -209,10 +208,6 @@ export default function AdminScreen() {
     const client = supabase
     if (!client) return
     const playground = playgrounds.find((item) => item.id === sessionPlaygroundId)
-    if (!sessionName.trim()) {
-      setNotice({ text: 'Give the session a name.', kind: 'error' })
-      return
-    }
     if (!datePattern.test(sessionDate) || sessionDate < today) {
       setNotice({ text: `Enter the date as YYYY-MM-DD, from ${today} onwards.`, kind: 'error' })
       return
@@ -237,7 +232,6 @@ export default function AdminScreen() {
     }
     void runAction(async () => {
       const { error } = await client.from('training_slots').insert({
-        session_name: sessionName.trim(),
         training_date: sessionDate,
         starts_at: sessionTime,
         duration_minutes: duration,
@@ -247,7 +241,6 @@ export default function AdminScreen() {
         playground_id: playground.id,
       })
       if (error) return error.message
-      setSessionName('')
       setSessionDate(today)
       setNotice({ text: 'Training session added to the club calendar.', kind: 'success' })
       return null
@@ -419,7 +412,6 @@ export default function AdminScreen() {
             </AdminCard>
 
             <AdminCard icon={<CalendarDays size={18} color={colors.green} />} title="Schedule a session">
-              <Field label="Session name" value={sessionName} onChangeText={setSessionName} placeholder="First team training" autoCapitalize="sentences" />
               <View style={styles.fieldRow}>
                 <Field label="Date" value={sessionDate} onChangeText={setSessionDate} placeholder="YYYY-MM-DD" keyboardType="numbers-and-punctuation" flex />
                 <Field label="Start time" value={sessionTime} onChangeText={setSessionTime} placeholder="HH:MM" keyboardType="numbers-and-punctuation" flex />
@@ -452,7 +444,7 @@ export default function AdminScreen() {
                 emptyLabel="There are no upcoming unassigned sessions."
                 items={unassignedSlots.map((slot) => ({
                   id: slot.id,
-                  label: `${formatDate(slot.training_date)} · ${formatTime(slot.starts_at.slice(0, 5))} · ${slot.session_name}`,
+                  label: `${formatDate(slot.training_date)} · ${formatTime(slot.starts_at.slice(0, 5))} · ${slot.location}`,
                 }))}
                 selectedId={unassignedSlotId}
                 onSelect={setUnassignedSlotId}

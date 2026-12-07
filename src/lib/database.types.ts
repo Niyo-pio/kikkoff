@@ -70,7 +70,7 @@ export type Database = {
         }
         Insert: {
           id?: string
-          session_name: string
+          session_name?: string
           training_date: string
           starts_at: string
           duration_minutes?: number
@@ -187,6 +187,34 @@ export type Database = {
       }
       set_club_member_admin: {
         Args: { target_id: string; make_admin: boolean }
+        Returns: boolean
+      }
+      cancel_booking: {
+        Args: { p_booking_id: string }
+        Returns: boolean
+      }
+      change_booking: {
+        Args: { p_booking_id: string; p_new_slot_id: string }
+        Returns: boolean
+      }
+      list_upcoming_bookings: {
+        Args: Record<string, never>
+        Returns: {
+          booking_id: string
+          member_id: string
+          member_name: string
+          member_email: string
+          slot_id: string
+          training_date: string
+          starts_at: string
+          duration_minutes: number
+          location: string
+          club_name: string | null
+          playground_name: string | null
+        }[]
+      }
+      remove_club_member: {
+        Args: { target_id: string }
         Returns: boolean
       }
     }

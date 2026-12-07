@@ -27,8 +27,7 @@ export function SessionCard({
           <Text style={styles.month}>{formatDate(slot.training_date, { month: 'short' }).toUpperCase()}</Text>
         </View>
         <View style={styles.session}>
-          <Text style={styles.category}>{(slot.club_name ?? 'Training session').toUpperCase()}</Text>
-          <Text numberOfLines={2} style={styles.name}>{slot.session_name}</Text>
+          <Text numberOfLines={2} style={styles.name}>{slot.club_name ?? 'Training'}</Text>
           <View style={styles.meta}><Clock3 color={colors.muted} size={15} /><Text style={styles.metaText}>{formatTime(slot.starts_at)} · {slot.duration_minutes} min</Text></View>
           <View style={styles.meta}><MapPin color={colors.muted} size={15} /><Text numberOfLines={1} style={styles.metaText}>{slot.playground_name ?? slot.location}</Text></View>
         </View>
@@ -65,7 +64,6 @@ const styles = StyleSheet.create({
   day: { color: colors.green, fontSize: 25, fontWeight: '700', lineHeight: 29 },
   month: { color: colors.green, fontSize: 10, fontWeight: '700' },
   session: { flex: 1, gap: 5, justifyContent: 'center' },
-  category: { color: colors.muted, fontSize: 11, fontWeight: '700', letterSpacing: .3 },
   name: { color: colors.ink, fontSize: 16, fontWeight: '700' },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   metaText: { flex: 1, color: colors.muted, fontSize: 12 },

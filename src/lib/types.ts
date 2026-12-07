@@ -45,11 +45,12 @@ export type Booking = {
   created_at: string
   slot: {
     id: string
-    session_name: string
     training_date: string
     starts_at: string
     duration_minutes: number
     capacity: number
     location: string
+    club_id: string | null
+    playground_id: string | null
   }
 }

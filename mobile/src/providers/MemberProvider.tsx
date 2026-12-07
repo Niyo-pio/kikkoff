@@ -36,7 +36,7 @@ async function fetchMemberData(memberId: string) {
   const bookedSlotsResult = bookedSlotIds.length
     ? await supabase
         .from('training_slots')
-        .select('id, session_name, training_date, starts_at, duration_minutes, capacity, location')
+        .select('id, training_date, starts_at, duration_minutes, capacity, location, club_id, playground_id')
         .in('id', bookedSlotIds)
     : { data: [], error: null }
   if (bookedSlotsResult.error) throw new Error(bookedSlotsResult.error.message)
