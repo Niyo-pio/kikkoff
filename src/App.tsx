@@ -552,7 +552,7 @@ function App() {
         {visibleNavigation.filter((item) => item.id !== 'admin').map(({ id, label, icon: Icon }) => (
           <button type="button" key={id} className={screen === id ? 'mobile-tab-active' : ''} onClick={() => setScreen(id)}>
             <Icon size={19} />
-            <span>{label === 'Overview' ? 'Home' : label === 'My bookings' ? 'Bookings' : label}</span>
+            <span>{label === 'Overview' ? 'Home' : label === 'My bookings' ? 'Bookings' : label === 'Contact admin' ? 'Contact' : label}</span>
           </button>
         ))}
       </nav>

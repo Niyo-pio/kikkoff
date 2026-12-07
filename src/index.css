@@ -1,7 +1,8 @@
 :root {
   font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   color: #29352d;
-  background: #f4f1e8;
+  background: #f4f6f2;
+  line-height: 1.5;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -9,10 +10,10 @@
   font-optical-sizing: auto;
   font-weight: 400;
   --ink: #29352d;
-  --muted: #747b70;
-  --line: #e4e0d6;
-  --paper: #fffdf8;
-  --wash: #f4f1e8;
+  --muted: #5f685d;
+  --line: #e2e6df;
+  --paper: #ffffff;
+  --wash: #f4f6f2;
   --green: #31523d;
   --green-dark: #243f30;
   --lime: #d9dfaa;
