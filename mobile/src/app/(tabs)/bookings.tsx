@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { router } from 'expo-router'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
-import { AiCredit } from '../../components/AiCredit'
 import { BookingCard } from '../../components/BookingCard'
 import { EmptyState } from '../../components/EmptyState'
 import { NoticeBanner } from '../../components/NoticeBanner'
@@ -22,13 +21,12 @@ export default function BookingsScreen() {
     <Screen>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Text style={styles.eyebrow}>YOUR TIME ON THE PITCH</Text>
           <Text style={styles.title}>My bookings<Text style={styles.period}>.</Text></Text>
           <Text style={styles.subtitle}>All your upcoming sessions, in one place.</Text>
         </View>
         <NoticeBanner notice={notice} onDismiss={clearNotice} />
         <View style={styles.sectionHeading}>
-          <View><Text style={styles.eyebrow}>COMING UP</Text><Text style={styles.sectionTitle}>Confirmed sessions</Text></View>
+          <View><Text style={styles.sectionTitle}>Confirmed sessions</Text></View>
           <Text style={styles.count}>{upcoming.length} upcoming</Text>
         </View>
         {loading ? (
@@ -43,7 +41,6 @@ export default function BookingsScreen() {
             onAction={() => router.push('/training')}
           />
         )}
-        <AiCredit />
       </ScrollView>
     </Screen>
   )
@@ -52,7 +49,6 @@ export default function BookingsScreen() {
 const styles = StyleSheet.create({
   content: { paddingHorizontal: 19, paddingTop: 22, paddingBottom: 28, gap: 16 },
   header: { gap: 6, marginBottom: 3 },
-  eyebrow: { color: colors.muted, fontSize: 11, fontWeight: '700', letterSpacing: .4 },
   title: { color: colors.ink, fontFamily: 'Georgia', fontSize: 34, lineHeight: 41 },
   period: { color: colors.rust },
   subtitle: { color: colors.muted, fontSize: 14, lineHeight: 21 },

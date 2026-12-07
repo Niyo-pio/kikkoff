@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { router } from 'expo-router'
 import { ArrowRight, ShieldCheck } from 'lucide-react-native'
-import { AiCredit } from '../components/AiCredit'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { Screen } from '../components/Screen'
 import { Brand } from '../components/Brand'
@@ -40,7 +39,6 @@ export default function SignInScreen() {
           <Text style={styles.pitchCaption}>TRAINING · TOGETHER</Text>
         </View>
 
-        <Text style={styles.eyebrow}>MEMBER SIGN IN</Text>
         <Text style={styles.title}>Training soon?<Text style={styles.titleAccent}>{'\n'}Come along.</Text></Text>
         <Text style={styles.description}>Pick a date that works and we’ll see you there.</Text>
 
@@ -76,8 +74,6 @@ export default function SignInScreen() {
           </View>
         ) : null}
 
-        <Text style={styles.footer}>Good to have you here.</Text>
-        <AiCredit align="start" />
       </ScrollView>
     </Screen>
   )
@@ -110,7 +106,6 @@ const styles = StyleSheet.create({
     borderRadius: 29,
   },
   pitchCaption: { alignSelf: 'flex-end', color: '#f3f1e8', fontSize: 12, fontWeight: '700', letterSpacing: .4 },
-  eyebrow: { color: colors.muted, fontSize: 12, fontWeight: '700', letterSpacing: .5 },
   title: { marginTop: 9, color: colors.ink, fontFamily: 'Georgia', fontSize: 42, lineHeight: 49 },
   titleAccent: { color: colors.rust, fontStyle: 'italic' },
   description: { marginTop: 12, color: colors.muted, fontSize: 15, lineHeight: 23 },
@@ -139,5 +134,4 @@ const styles = StyleSheet.create({
   redirectTitle: { color: colors.ink, fontSize: 12, fontWeight: '700' },
   redirectUrl: { marginTop: 5, color: colors.green, fontSize: 12 },
   redirectCopy: { marginTop: 5, color: colors.muted, fontSize: 12, lineHeight: 18 },
-  footer: { marginTop: 'auto', paddingTop: 28, color: colors.muted, fontSize: 12 },
 })

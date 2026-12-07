@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { Clock3 } from 'lucide-react-native'
 import type { TrainingSlot } from '../../../../src/lib/types'
-import { AiCredit } from '../../components/AiCredit'
 import { EmptyState } from '../../components/EmptyState'
 import { NoticeBanner } from '../../components/NoticeBanner'
 import { Screen } from '../../components/Screen'
@@ -28,14 +27,13 @@ export default function TrainingScreen() {
     <Screen>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Text style={styles.eyebrow}>MAKE A LITTLE ROOM FOR FOOTBALL</Text>
           <Text style={styles.title}>Training<Text style={styles.period}>.</Text></Text>
           <Text style={styles.subtitle}>Choose a session, book your place, and we’ll see you there.</Text>
           <View style={styles.openSessions}><Clock3 size={16} color={colors.green} /><Text style={styles.openText}>Open sessions</Text></View>
         </View>
         <NoticeBanner notice={notice} onDismiss={clearNotice} />
         <View style={styles.sectionHeading}>
-          <View><Text style={styles.eyebrow}>UP NEXT</Text><Text style={styles.sectionTitle}>Find your next session</Text></View>
+          <View><Text style={styles.sectionTitle}>Find your next session</Text></View>
           <Text style={styles.count}>{slots.length} {slots.length === 1 ? 'session' : 'sessions'}</Text>
         </View>
 
@@ -54,7 +52,6 @@ export default function TrainingScreen() {
           <EmptyState title="No open sessions right now" detail="There aren’t any sessions available to book. Your team manager may add more soon." />
         )}
         <View style={styles.help}><Text style={styles.helpMark}>i</Text><Text style={styles.helpText}><Text style={styles.helpStrong}>Need to change your plans?</Text> Speak to your team manager and they’ll help you update a booking.</Text></View>
-        <AiCredit />
       </ScrollView>
     </Screen>
   )
@@ -63,7 +60,6 @@ export default function TrainingScreen() {
 const styles = StyleSheet.create({
   content: { paddingHorizontal: 19, paddingTop: 22, paddingBottom: 28, gap: 15 },
   header: { gap: 6, marginBottom: 3 },
-  eyebrow: { color: colors.muted, fontSize: 11, fontWeight: '700', letterSpacing: .4 },
   title: { color: colors.ink, fontFamily: 'Georgia', fontSize: 34, lineHeight: 41 },
   period: { color: colors.rust },
   subtitle: { color: colors.muted, fontSize: 14, lineHeight: 21 },

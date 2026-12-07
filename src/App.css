@@ -20,7 +20,6 @@
 
 .sidebar-top,
 .brand,
-.club-switcher,
 .member-profile,
 .topbar,
 .topbar-right,
@@ -28,8 +27,6 @@
 .session-meta,
 .booking-strip,
 .booking-strip-copy,
-.member-card-top,
-.member-card-bottom,
 .week-chip,
 .text-link,
 .book-button,
@@ -41,8 +38,7 @@
 .signin-brand,
 .button-lime,
 .button-dark,
-.member-copy,
-.club-copy {
+.member-copy {
   display: flex;
   align-items: center;
 }
@@ -80,35 +76,12 @@
 }
 
 .brand-word {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -1.15px;
 }
 
-.club-switcher {
-  min-height: 63px;
-  gap: 11px;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-.club-crest {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
-  place-items: center;
-  border-radius: 50%;
-  background: #f3eddb;
-  color: #7d6935;
-  font-family: 'Inter', sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.club-copy,
 .member-copy {
   min-width: 0;
   flex: 1;
@@ -117,7 +90,6 @@
   gap: 2px;
 }
 
-.club-copy strong,
 .member-copy strong {
   overflow: hidden;
   max-width: 142px;
@@ -128,22 +100,9 @@
   white-space: nowrap;
 }
 
-.club-copy small,
 .member-copy small {
   color: #70786e;
   font-size: 12px;
-}
-
-.club-chevron {
-  color: #9aa198;
-}
-
-.nav-caption {
-  margin: 35px 10px 11px;
-  color: #747b70;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .5px;
 }
 
 .side-nav {
@@ -191,53 +150,9 @@
   font-size: 12px;
 }
 
-.sidebar-note {
-  position: relative;
-  overflow: hidden;
-  margin: auto 0 19px;
-  padding: 15px 14px;
-  border-radius: 11px;
-  background: #f4f3e8;
-}
-
-.note-icon {
-  display: grid;
-  width: 25px;
-  height: 25px;
-  margin-bottom: 12px;
-  place-items: center;
-  border-radius: 7px;
-  background: var(--lime);
-  color: var(--green);
-}
-
-.sidebar-note strong {
-  display: block;
-  position: relative;
-  z-index: 1;
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
-}
-
-.sidebar-note p {
-  position: relative;
-  z-index: 1;
-  margin-top: 4px;
-  color: #6f766b;
-  font-size: 12px;
-}
-
-.note-ball {
-  position: absolute;
-  right: -9px;
-  bottom: -19px;
-  opacity: .14;
-  font-size: 62px;
-  transform: rotate(-22deg);
-}
-
 .member-profile {
   gap: 10px;
+  margin-top: auto;
   padding: 15px 4px 0;
   border-top: 1px solid var(--line);
 }
@@ -343,22 +258,10 @@
   margin-bottom: 24px;
 }
 
-.eyebrow {
-  margin: 0 0 10px;
-  color: #e0ed9a;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .35px;
-}
-
-.eyebrow-dark {
-  color: #697267;
-}
-
 .welcome-row h1,
 .signin-copy h1 {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: clamp(26px, 3vw, 35px);
   font-weight: 400;
   letter-spacing: -.7px;
@@ -486,20 +389,10 @@
   padding: 27px 30px;
 }
 
-.card-kicker {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #e1edaf;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .5px;
-}
-
 .pitch-card h2 {
   max-width: 360px;
   margin: 17px 0 7px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: clamp(22px, 2.5vw, 29px);
   font-weight: 700;
   letter-spacing: -.4px;
@@ -546,13 +439,6 @@
   font-size: 12px;
 }
 
-.no-session {
-  display: block;
-  margin-top: 14px;
-  color: #d7e3cf;
-  font-size: 13px;
-}
-
 .button-lime,
 .button-dark {
   min-height: 36px;
@@ -579,27 +465,23 @@
   display: flex;
   min-height: 247px;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
   padding: 19px 19px 14px;
   border: 1px solid #e8e7dd;
   border-radius: 13px;
   background: #f0efdf;
 }
 
-.member-card-top {
-  justify-content: space-between;
-}
-
-.card-kicker-muted {
-  color: #838677;
-}
-
 .season-number {
   display: flex;
   align-items: center;
   gap: 11px;
-  margin: 28px 0 21px;
+  margin: 0;
   color: var(--green);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 47px;
   font-weight: 700;
   letter-spacing: -3px;
@@ -608,43 +490,11 @@
 
 .season-number > span {
   color: #626b5f;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.45;
-}
-
-.member-card-bottom {
-  justify-content: space-between;
-  color: #747d6d;
-  font-size: 12px;
-}
-
-.member-card-bottom svg {
-  color: #85935e;
-}
-
-.member-progress {
-  height: 4px;
-  overflow: hidden;
-  margin-top: 9px;
-  border-radius: 10px;
-  background: #dddfcf;
-}
-
-.member-progress > span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: #8caa58;
-  transition: width .25s ease;
-}
-
-.member-card-note {
-  margin-top: 9px;
-  color: #687166;
-  font-size: 12px;
 }
 
 .section-block {
@@ -659,13 +509,9 @@
   margin-bottom: 14px;
 }
 
-.section-heading .eyebrow {
-  margin-bottom: 5px;
-}
-
 .section-heading h2 {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -.5px;
@@ -728,7 +574,7 @@
 }
 
 .session-date-tile > strong {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 21px;
   line-height: 1.1;
 }
@@ -752,7 +598,7 @@
   overflow: hidden;
   margin: 3px 0 5px;
   color: var(--ink);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 700;
   text-overflow: ellipsis;
@@ -787,7 +633,7 @@
 
 .session-capacity strong {
   color: #536c4d;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 17px;
   font-weight: 700;
   line-height: 1.2;
@@ -875,7 +721,7 @@
 }
 
 .booking-calendar strong {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 19px;
   line-height: 1.05;
 }
@@ -896,7 +742,7 @@
 
 .booking-strip-copy strong {
   color: var(--ink);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 13px;
 }
 
@@ -993,73 +839,6 @@
   font-size: 12px;
 }
 
-.ai-credit {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 8px;
-  border: 1px solid #d9d9c9;
-  border-radius: 999px;
-  background: #f4f3e8;
-  color: #6f7568;
-  cursor: pointer;
-  font: inherit;
-  font-size: 11px;
-  line-height: 1.4;
-  letter-spacing: .01em;
-}
-
-.ai-credit:hover {
-  border-color: #b8bdaa;
-  color: var(--green);
-}
-
-.ai-credit:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
-}
-
-.ai-credit svg {
-  flex-shrink: 0;
-}
-
-.about-scrim {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: #17251c66;
-}
-
-.about-note {
-  width: min(360px, 100%);
-  padding: 24px;
-  border-radius: 14px;
-  background: var(--paper, #fffef8);
-  box-shadow: 0 18px 50px #0000002b;
-}
-
-.about-note h2 {
-  margin: 8px 0 10px;
-  color: var(--green);
-  font-family: Georgia, serif;
-  font-size: 24px;
-  font-weight: 400;
-}
-
-.about-note p:not(.eyebrow) {
-  margin: 0 0 18px;
-  color: #5c6459;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.about-note .button-dark {
-  min-height: 38px;
-}
-
 .legal-links {
   display: flex;
   flex-wrap: wrap;
@@ -1085,11 +864,6 @@
 
 .signin-legal-links {
   margin-top: 13px;
-}
-
-.signin-panel > .ai-credit {
-  align-self: flex-start;
-  margin-top: 10px;
 }
 
 .footer-support {
@@ -1249,7 +1023,7 @@
 
 .admin-form h2 {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 16px;
   letter-spacing: -.3px;
 }
@@ -1308,6 +1082,112 @@
 }
 
 .support-history,
+.admin-members {
+  margin-top: 32px;
+}
+
+.members-list {
+  display: grid;
+  gap: 10px;
+}
+
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 15px;
+  border: 1px solid #e8e9e2;
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.member-identity {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.member-identity strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.member-identity > span {
+  color: #626b61;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.member-identity small {
+  color: #818a7e;
+  font-size: 11px;
+}
+
+.member-you {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #e9efe3;
+  color: #31523d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+
+.member-role {
+  padding: 4px 9px;
+  border: 1px solid #e1e4da;
+  border-radius: 999px;
+  color: #626b61;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.member-role-admin {
+  border-color: #cfdcbd;
+  background: #f1f6e8;
+  color: #47623d;
+}
+
+.member-action {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #d8ddd1;
+  border-radius: 6px;
+  background: #fffefa;
+  color: #31523d;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.member-action:hover:not(:disabled) {
+  background: #f3f5eb;
+}
+
+.member-action:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+@media (max-width: 620px) {
+  .member-row {
+    flex-wrap: wrap;
+  }
+
+  .member-identity {
+    flex-basis: 100%;
+  }
+}
+
 .admin-inbox {
   margin-top: 32px;
 }
@@ -1444,7 +1324,7 @@
 .date-group > h3 {
   margin: 0 0 10px;
   color: #667167;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 700;
 }
@@ -1473,7 +1353,7 @@
   border: 1px solid #aeb8a1;
   border-radius: 50%;
   color: #74856a;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 11px;
   font-style: italic;
 }
@@ -1516,7 +1396,7 @@
 }
 
 .booking-card-date strong {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 30px;
   line-height: 1.05;
 }
@@ -1534,7 +1414,7 @@
 
 .booking-card-details h3 {
   margin: 0 0 8px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 14px;
   letter-spacing: -.3px;
 }
@@ -1589,7 +1469,7 @@
 
 .no-bookings h3 {
   margin: 14px 0 5px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-size: 15px;
 }
 
@@ -1679,7 +1559,7 @@
 
 .signin-copy h1 em {
   color: #a45b3e;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
   font-weight: 400;
 }
 
@@ -1742,14 +1622,6 @@
   color: #a25037 !important;
 }
 
-.signin-admin-hint {
-  max-width: 310px;
-  margin-top: 10px;
-  color: #7c8579;
-  font-size: 12px;
-  line-height: 1.55;
-}
-
 .setup-notice {
   max-width: 360px;
   margin-top: 27px;
@@ -1778,19 +1650,6 @@
   color: #52614a;
   font-family: inherit;
   font-size: 12px;
-}
-
-.signin-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  color: #687166;
-  font-size: 12px;
-}
-
-.signin-bottom span:last-child {
-  font-weight: 700;
-  letter-spacing: .3px;
 }
 
 .signin-art {
@@ -1889,28 +1748,8 @@
   border-bottom: 0;
 }
 
-.art-stamp {
-  position: absolute;
-  top: 47%;
-  left: 49%;
-  z-index: 1;
-  color: rgba(235, 244, 221, .84);
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: .8;
-  text-align: center;
-  transform: translate(-50%, -50%);
-}
-
-.art-stamp span {
-  color: var(--lime);
-  font-size: 10px;
-}
-
 .signin-art::before,
-.signin-art::after,
-.art-stamp {
+.signin-art::after {
   display: none;
 }
 
@@ -2026,10 +1865,6 @@
     padding: 0 20px;
   }
 
-  .sidebar-note {
-    margin-top: auto;
-  }
-
   .mobile-tabs {
     position: fixed;
     inset: auto 0 0;
@@ -2102,12 +1937,6 @@
     display: none;
   }
 
-  .signin-bottom {
-    flex-wrap: wrap;
-    margin-top: 20px;
-    font-size: 11px;
-  }
-
   .topbar {
     position: sticky;
     top: 0;
@@ -2154,12 +1983,6 @@
     margin-top: 7px;
     font-size: 14px;
     line-height: 1.5;
-  }
-
-  .eyebrow {
-    margin-bottom: 8px;
-    font-size: 10px;
-    letter-spacing: .45px;
   }
 
   .week-chip {
@@ -2453,4 +2276,35 @@
   .book-button {
     min-width: 0;
   }
+}
+
+.week-picker {
+  position: relative;
+}
+
+/* Sits under the chip so the native calendar opens in the right place. */
+.week-date-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.week-today {
+  min-height: 35px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.week-today:hover {
+  background: var(--green-dark);
 }

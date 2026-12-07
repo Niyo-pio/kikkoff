@@ -11,10 +11,6 @@ Kickoffs is a responsive React app for club members to sign in with Google, find
 
 Without Supabase environment variables, the app shows its setup screen rather than pretending sign-in or booking worked.
 
-## Built with AI
-
-Kickoffs was designed and built with AI assistance. The web footer and the mobile sign-in, home, training, and booking screens show a small “Built with AI” badge that opens a short About note, and the web page metadata includes a `generator` tag. Keep that badge in place; it is the project’s disclosure that AI was used in building the app.
-
 ## Supabase setup
 
 1. In Supabase, enable Google under **Authentication → Providers**. Add the Google OAuth client details and configure the provider callback URL shown by Supabase.
@@ -31,7 +27,7 @@ Kickoffs was designed and built with AI assistance. The web footer and the mobil
    ```
 
    Supabase supplies `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions. For the dashboard editor, add `RESEND_API_KEY` and `EMAIL_FROM` under **Edge Functions → Secrets**. Verify the sender domain with Resend before using real member addresses. Keep JWT verification enabled; both functions also verify the signed-in user, and member invitations require the admin app-metadata role. Booking confirmation returns before the confirmation email is delivered, so a slow email provider won’t delay the member’s booking screen.
-5. In **Authentication → URL Configuration**, set the invitation redirect URL to this app so invited members can finish signing in. Admins can add clubs, playgrounds, training sessions, and invite members from **Manage club**. Members can filter schedules by club, playground, and session, report problems to the admin inbox, and submit testimonials; only published testimonials appear on the sign-in page.
+5. In **Authentication → URL Configuration**, set the invitation redirect URL to this app so invited members can finish signing in. Admins can add clubs, playgrounds, training sessions, and invite members from **Manage club** on the web; the Expo app shows the same tools in an **Admin** tab that only appears for admin accounts. Both admin areas list existing accounts and let an admin promote or demote another admin; your own role can only be changed by another admin. Promoting an account takes effect the next time that member signs in. Members can filter schedules by club, playground, and session, report problems to the admin inbox, and submit testimonials; only published testimonials appear on the sign-in page.
 6. Add `.env.local` values:
 
    ```dotenv
