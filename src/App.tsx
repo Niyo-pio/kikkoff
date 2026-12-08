@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import { CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Dumbbell, LogOut, MessageCircle, MapPin, Menu, Send, ShieldCheck, Star, UsersRound, X } from 'lucide-react'
+import { CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Dumbbell, LogOut, MessageCircle, MapPin, Send, ShieldCheck, Star, UsersRound, X } from 'lucide-react'
 import { App as CapacitorApp } from '@capacitor/app'
 import { Browser } from '@capacitor/browser'
 import { Capacitor, type PluginListenerHandle } from '@capacitor/core'
@@ -110,7 +110,6 @@ function App() {
   const [busySlot, setBusySlot] = useState<string | null>(null)
   const [busyBooking, setBusyBooking] = useState<string | null>(null)
   const [message, setMessage] = useState<{ text: string; kind: 'success' | 'error' } | null>(null)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [signInError, setSignInError] = useState('')
   const [adminAvailable, setAdminAvailable] = useState(false)
   const [claimingAdmin, setClaimingAdmin] = useState(false)
@@ -428,19 +427,11 @@ function App() {
 
   return (
     <div className="app-shell">
-      <aside className={`sidebar ${mobileMenuOpen ? 'sidebar-open' : ''}`}>
+      <aside className="sidebar">
         <div className="sidebar-top">
           <a className="brand" href="/" onClick={(event) => { event.preventDefault(); setScreen('overview') }}>
             <span className="brand-word">kickoffs</span>
           </a>
-          <button
-            type="button"
-            className="icon-button mobile-close"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-label="Close navigation"
-          >
-            <X size={20} />
-          </button>
         </div>
 
         <nav className="side-nav" aria-label="Main navigation">
@@ -449,10 +440,7 @@ function App() {
               type="button"
               key={id}
               className={`nav-link ${screen === id ? 'nav-link-active' : ''}`}
-              onClick={() => {
-                setScreen(id)
-                setMobileMenuOpen(false)
-              }}
+              onClick={() => setScreen(id)}
             >
               <Icon size={18} strokeWidth={1.8} />
               <span>{label}</span>
@@ -476,17 +464,18 @@ function App() {
         </nav>
       </aside>
 
-      {mobileMenuOpen && <button className="scrim" onClick={() => setMobileMenuOpen(false)} aria-label="Close menu" />}
-
       <main className="main-content">
         <header className="topbar">
-          <button type="button" className="icon-button mobile-menu-button" onClick={() => setMobileMenuOpen(true)} aria-label="Open navigation">
-            <Menu size={21} />
-          </button>
+          <a className="signin-brand mobile-brand" href="/" onClick={(event) => { event.preventDefault(); setScreen('overview') }}>
+            <BrandMark /><span className="brand-word">kickoffs</span>
+          </a>
           <p className="breadcrumb">{navigation.find((item) => item.id === screen)?.label}</p>
           <div className="topbar-right">
             <span className="today-label">{new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(now)}</span>
             <span className="avatar avatar-small">{initials(user)}</span>
+            <button type="button" className="icon-button mobile-signout" onClick={() => void signOut()} aria-label="Sign out">
+              <LogOut size={19} />
+            </button>
           </div>
         </header>
 
@@ -599,13 +588,13 @@ function App() {
       </main>
 
       <nav className="mobile-tabs" aria-label="Mobile navigation">
-        {visibleNavigation.filter((item) => item.id !== 'admin').map(({ id, label, icon: Icon }) => (
+        {visibleNavigation.map(({ id, label, icon: Icon }) => (
           <button type="button" key={id} className={screen === id ? 'mobile-tab-active' : ''} onClick={() => setScreen(id)}>
             <span className="mobile-tab-icon">
               <Icon size={19} />
               {id === 'bookings' && upcomingBookings.length > 0 && <span className="mobile-tab-count">{upcomingBookings.length}</span>}
             </span>
-            <span>{label === 'Overview' ? 'Home' : label === 'My bookings' ? 'Bookings' : label === 'Contact admin' ? 'Contact' : label}</span>
+            <span>{label === 'Overview' ? 'Home' : label === 'My bookings' ? 'Bookings' : label === 'Contact admin' ? 'Contact' : label === 'Manage club' ? 'Manage' : label}</span>
           </button>
         ))}
       </nav>
