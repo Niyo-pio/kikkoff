@@ -2452,3 +2452,24 @@
   font-weight: 600;
   line-height: 1;
 }
+
+/* Netlify's free-tier "Powered by Netlify" badge is injected as a fixed iframe
+   in the bottom-right corner, where it covers the tab bar and page content on
+   phones. Move it to the top, let it scroll away with the page, and keep it
+   below the sticky top bar so it never sits over the sign-out button. */
+@media (max-width: 780px) {
+  #nl-badge-frame {
+    position: absolute !important;
+    top: env(safe-area-inset-top, 0px) !important;
+    bottom: auto !important;
+    z-index: 5 !important;
+  }
+
+  body:has(.topbar) #nl-badge-frame {
+    top: calc(59px + env(safe-area-inset-top, 0px)) !important;
+  }
+
+  body:has(#nl-badge-frame) .page-wrap {
+    padding-top: 76px;
+  }
+}
