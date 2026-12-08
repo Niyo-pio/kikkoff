@@ -203,10 +203,15 @@
   flex-basis: 30px;
 }
 
-.mobile-close,
-.mobile-menu-button,
+.mobile-brand,
+.mobile-signout,
 .mobile-tabs {
   display: none;
+}
+
+.mobile-brand {
+  color: var(--ink);
+  text-decoration: none;
 }
 
 .main-content {
@@ -1677,10 +1682,6 @@
   display: none;
 }
 
-.scrim {
-  display: none;
-}
-
 @media (min-width: 1400px) {
   .page-wrap {
     padding-top: 48px;
@@ -1739,19 +1740,19 @@
 }
 
 @media (max-width: 780px) {
-  .sidebar {
-    z-index: 40;
-    width: min(285px, calc(100vw - 54px));
-    transform: translateX(-105%);
-    transition: transform .22s ease;
+  .sidebar,
+  .breadcrumb,
+  .avatar-small {
+    display: none;
   }
 
-  .sidebar-open {
-    transform: translateX(0);
+  .mobile-brand {
+    display: flex;
   }
 
-  .mobile-close {
+  .mobile-signout {
     display: grid;
+    margin-right: -7px;
   }
 
   .main-content {
@@ -1765,11 +1766,6 @@
     justify-content: flex-start;
     gap: 11px;
     padding: 0 20px;
-  }
-
-  .mobile-menu-button {
-    display: grid;
-    margin-left: -7px;
   }
 
   .topbar-right {
@@ -1824,15 +1820,6 @@
     font-weight: 600;
     background: #edf2e8;
   }
-
-  .scrim {
-    position: fixed;
-    inset: 0;
-    z-index: 35;
-    display: block;
-    border: 0;
-    background: rgba(23, 40, 29, .35);
-  }
 }
 
 @media (max-width: 600px) {
@@ -1872,7 +1859,7 @@
     backdrop-filter: blur(14px);
   }
 
-  .mobile-menu-button {
+  .mobile-signout {
     width: 40px;
     height: 40px;
     flex-basis: 40px;
